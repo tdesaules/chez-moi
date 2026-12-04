@@ -12,7 +12,7 @@ filen: "v3.0.55"
 # renovate: depName=OrcaSlicer/OrcaSlicer
 orcaslicer: "v2.5.0"
 # renovate: depName=FreeCAD/FreeCAD
-freecad: "1.1.4"
+freecad: "26.3"
 # renovate: depName=LibrePCB/LibrePCB
 librepcb: "2.1.1"
 # renovate: depName=niri-tonic/niri-tonic-files
