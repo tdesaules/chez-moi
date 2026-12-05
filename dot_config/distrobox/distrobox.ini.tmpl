@@ -95,6 +95,8 @@ init_hooks="curl --fail --location --retry 3 https://github.com/FilenCloudDienst
 init_hooks="dnf --assumeyes install /tmp/filen.rpm"
 exported_apps="{{ .chezmoi.homeDir }}/.config/distrobox/filen.desktop"
 
+{{/* OrcaSlicer reads the chezmoi-managed ~/.config/OrcaSlicer/user/default
+     presets from the shared home. No container init hook is required. */ -}}
 [orcaslicer-distrobox]
 image=quay.io/fedora/fedora:{{ .chezmoi.osRelease.versionID }}
 replace=true

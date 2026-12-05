@@ -1,0 +1,22 @@
+{
+	"from": "User",
+	"inherits": "eSUN PLA-Matte @System",
+	"name": "eSUN PLA-Matte @ thibault",
+	"filament_settings_id": ["eSUN PLA-Matte @ thibault"],
+	"compatible_printers": ["Creality Ender-3 V3 0.4 nozzle", "Creality Ender-3 V3 0.4 nozzle @ thibault"],
+	"filament_extruder_variant": ["Direct Drive Standard"],
+	"nozzle_temperature_range_low": ["190"],
+	"nozzle_temperature_range_high": ["230"],
+	"nozzle_temperature_initial_layer": ["225"],
+	"nozzle_temperature": ["220"],
+	"textured_plate_temp_initial_layer": ["60"],
+	"textured_plate_temp": ["55"],
+	"hot_plate_temp_initial_layer": ["60"],
+	"hot_plate_temp": ["55"],
+	"close_fan_the_first_x_layers": ["1"],
+	"full_fan_speed_layer": ["3"],
+	"fan_min_speed": ["100"],
+	"fan_max_speed": ["100"],
+	"filament_max_volumetric_speed": ["17"],
+	"version": "2.4.0.3"
+}

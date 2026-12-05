@@ -1,0 +1,15 @@
+{
+	"from": "User",
+	"inherits": "Creality Ender-3 V3 0.4 nozzle",
+	"name": "Creality Ender-3 V3 0.4 nozzle @ thibault",
+	"print_host": "http://192.168.1.191:4408",
+	"print_host_webui": "http://192.168.1.191:4408",
+	"printer_extruder_id": [
+		"1"
+	],
+	"printer_extruder_variant": [
+		"Direct Drive Standard"
+	],
+	"printer_settings_id": "Creality Ender-3 V3 0.4 nozzle @ thibault",
+	"version": "2.3.2.88"
+}
