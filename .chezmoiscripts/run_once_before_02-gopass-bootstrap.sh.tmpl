@@ -13,7 +13,8 @@ if [ -d "{{ .chezmoi.homeDir }}/{{ .gopass.store.path }}/.git" ] &&
 fi
 
 _log "info" "installing gopass and gh via mise..."
-if ! output=$(mise use -g github:gopasspw/gopass@latest github:cli/cli@latest 2>&1); then
+{{- $tools := (includeTemplate "dot_config/mise/private_config.toml.tmpl" . | fromToml).tools }}
+if ! output=$(mise use -g github:gopasspw/gopass@{{ index $tools "github:gopasspw/gopass" }} github:cli/cli@{{ index $tools "github:cli/cli" }} 2>&1); then
     echo "$output"
     _error_handler "mise tools installation"
 fi

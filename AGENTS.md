@@ -59,7 +59,7 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
 - **DMS plugins are chezmoi externals**. Their release tags are pinned in
   `.chezmoidata/plugins.yaml` and updated together by Renovate. The externals and
   `run_onchange_after_03-dms-plugins.sh.tmpl` both use these tags. The pinentry
-  binary remains on mise `latest`; check binary/plugin compatibility on upgrades.
+  binary is pinned in mise; check binary/plugin compatibility on upgrades.
 - Shared logging helper: every script does
   `{{ include ".chezmoitemplates/functions.tmpl" }}`
   then calls `_log "<level>" "<msg>"` (levels: info/success/error/warning/...).
@@ -135,7 +135,7 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
 ## mise
 
 - Global tool list: `dot_config/mise/private_config.toml.tmpl`. Almost every CLI is a `github:*`
-  backend tool. Add new tools there (version `"latest"` unless pinning).
+  backend tool. Add new tools there with an exact release version.
 - `[settings.github]` has `github_attestations = false` — disables GitHub artifact
   attestation verification (sigstore TSA bug in mise, causes install failures for `github:*` tools).
 - `minimum_release_age_excludes = ["github:tdesaules/pinentry-dms"]` — exempts that tool
@@ -173,7 +173,7 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
   own repository-scoped installation token. No PAT or automerge.
 - Branch-push CI validates Renovate and checks assets using rendered chezmoi templates.
   If upstream changes an asset naming convention, update the template too.
-- Mise stays on `latest`. DNF/OS, OpenSCAD snapshots, branch externals and models
+- Global mise tools use exact versions. DNF/OS, OpenSCAD snapshots, branch externals and models
   retain their existing update strategies.
 
 ## CI and release contract
