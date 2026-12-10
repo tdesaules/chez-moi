@@ -129,7 +129,7 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
   releases through the GitHub API. CI checks release assets with a GitHub token.
 - Exporting `GITHUB_TOKEN` for a command also covers `mise ls-remote` and
   `github:` backend calls. The current mise template does not provision it.
-- Other externals (`usage-specs`, `nvim`/LazyVim) use static archive URLs and don't hit
+- The `usage-specs` external uses a static archive URL and doesn't hit
   the rate limit.
 
 ## mise

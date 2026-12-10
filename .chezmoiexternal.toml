@@ -5,12 +5,6 @@
     stripComponents = 1
     include = ["*/*.kdl"]
 
-[".config/nvim"]
-    type = "archive"
-    url = "https://github.com/LazyVim/starter/archive/main.tar.gz"
-    exact = true
-    stripComponents = 1
-
 [".config/DankMaterialShell/plugins/gopass-dms"]
     type = "archive"
     url = 'https://github.com/tdesaules/gopass-dms/archive/{{ .plugins.gopass }}.tar.gz'

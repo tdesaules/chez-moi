@@ -30,12 +30,6 @@
       "versioning": "regex:^(?:jq-|release-|gping-v)(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?$"
     },
     {
-      "description": "Compare ctags nightly releases by date and keep the build SHA",
-      "matchManagers": ["mise"],
-      "matchPackageNames": ["universal-ctags/ctags-nightly-build"],
-      "versioning": "regex:^(?<major>\\d{4})\\.(?<minor>\\d{2})\\.(?<patch>\\d{2})\\+[0-9a-f]+$"
-    },
-    {
       "description": "Keep CI on Fedora 45; Quay regularly removes previous manifest digests",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["quay.io/fedora/fedora"],
