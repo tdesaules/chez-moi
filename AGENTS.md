@@ -300,7 +300,8 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
   Quickshell health panel is removed.
   The tray uses `/usr/bin/python3`, system PyGObject/Gio and GdkPixbuf,
   not mise Python. It re-registers when the tray watcher restarts.
-- All launchers, notifications and trays share the monochrome `llama-local.svg`.
+- Launchers, notifications and trays use each model's Nord color from `llama.yaml`;
+  all five icons share the outline in `.chezmoitemplates/llama-icon.svg.tmpl`.
 - Context fitting is disabled to prevent silently reducing the requested capacity.
   Vulkan reports about 79 GiB accessible on this Strix Halo host, including shared
   memory (the kernel reports 32 GiB dedicated VRAM). Keep KV offloading enabled;

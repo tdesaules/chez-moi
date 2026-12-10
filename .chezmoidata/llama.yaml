@@ -4,7 +4,8 @@ llama:
   service: nanbeige-server.service
   tray_service: nanbeige-tray.service
   name: Nanbeige4.3 33B
-  icon: llama-local
+  icon: llama-nanbeige
+  icon_color: "#b48ead"
   port: 50501
   models_dir: .local/share/huggingface/models
   repo: AtomicChat/Nanbeige4.3-33B-GGUF
@@ -20,6 +21,8 @@ qwen:
   service: qwen-server.service
   tray_service: qwen-tray.service
   name: Qwen4 35B A3B Uncensored
+  icon: llama-qwen
+  icon_color: "#d08770"
   port: 50502
   repo: AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF
   model: Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
@@ -35,6 +38,8 @@ ripple:
   service: ripple-server.service
   tray_service: ripple-tray.service
   name: Ripple 65B Preview
+  icon: llama-ripple
+  icon_color: "#88c0d0"
   port: 50503
   repo: AtomicChat/Ripple-65B-Preview-GGUF
   model: Ripple-65B-Preview-AD-Q4_K_M.gguf
@@ -46,6 +51,8 @@ inkling:
   service: inkling-server.service
   tray_service: inkling-tray.service
   name: Inkling2 Mini Uncensored
+  icon: llama-inkling
+  icon_color: "#ebcb8b"
   port: 50504
   repo: AtomicChat/Inkling-2-Mini-Uncensored-GGUF
   model: Inkling-2-Mini-Uncensored-AD-Q4_K.gguf
@@ -58,6 +65,8 @@ nanbeige3b:
   service: nanbeige3b-server.service
   tray_service: nanbeige3b-tray.service
   name: Nanbeige4.3 3B
+  icon: llama-nanbeige3b
+  icon_color: "#a3be8c"
   port: 50505
   repo: AtomicChat/Nanbeige4.3-3B-GGUF
   model: Nanbeige4.3-3B-AD-Q4_K_M.gguf
