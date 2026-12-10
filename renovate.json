@@ -3,6 +3,9 @@
   "extends": ["config:recommended"],
   "timezone": "Europe/Paris",
   "automerge": false,
+  "mise": {
+    "managerFilePatterns": ["dot_config/mise/private_config.toml.tmpl"]
+  },
   "customManagers": [
     {
       "customType": "regex",
@@ -12,6 +15,26 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "Follow the OpenCode 2 npm distribution selected by mise",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["opencode"],
+      "overrideDatasource": "npm",
+      "overridePackageName": "@opencode/cli",
+      "extractVersion": null
+    },
+    {
+      "description": "Keep the upstream tag prefix in the mise pin",
+      "matchManagers": ["mise"],
+      "matchPackageNames": ["jqlang/jq", "aria2/aria2", "orf/gping"],
+      "versioning": "regex:^(?:jq-|release-|gping-v)(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?$"
+    },
+    {
+      "description": "Compare ctags nightly releases by date and keep the build SHA",
+      "matchManagers": ["mise"],
+      "matchPackageNames": ["universal-ctags/ctags-nightly-build"],
+      "versioning": "regex:^(?<major>\\d{4})\\.(?<minor>\\d{2})\\.(?<patch>\\d{2})\\+[0-9a-f]+$"
+    },
     {
       "description": "Keep CI on Fedora 45; Quay regularly removes previous manifest digests",
       "matchDatasources": ["docker"],

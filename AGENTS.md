@@ -173,7 +173,8 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
   own repository-scoped installation token. No PAT or automerge.
 - Branch-push CI validates Renovate and checks assets using rendered chezmoi templates.
   If upstream changes an asset naming convention, update the template too.
-- Global mise tools use exact versions. DNF/OS, OpenSCAD snapshots, branch externals and models
+- Renovate's mise manager tracks exact versions in `dot_config/mise/private_config.toml.tmpl`.
+  DNF/OS, OpenSCAD snapshots, branch externals and models
   retain their existing update strategies.
 
 ## CI and release contract

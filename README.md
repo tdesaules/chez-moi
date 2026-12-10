@@ -56,8 +56,10 @@ releases through the GitHub API.
 
 ### Renovate
 
-Nine Distrobox apps (`.chezmoidata/apps.yaml`) and two DMS plugins
-(`.chezmoidata/plugins.yaml`) receive update PRs from daily maintenance (04:00 UTC).
+Global mise tools (`dot_config/mise/private_config.toml.tmpl`), nine Distrobox
+apps (`.chezmoidata/apps.yaml`) and two DMS plugins (`.chezmoidata/plugins.yaml`)
+receive update PRs from daily maintenance (04:00 UTC). Renovate's mise manager
+reads the source template directly; OpenCode follows `@opencode/cli` on npm.
 The workflow also supports manual dispatch on `main`. Merge is manual; CI validates the
 Renovate configuration and verifies release assets from rendered templates.
 If an upstream filename changes (for example FreeCAD's Python suffix), update
