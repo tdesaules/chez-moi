@@ -57,7 +57,11 @@ def main():
                     errors.append({"file": name, "profile": f"{arch}:{tools}", "error": str(error)})
             # Native validators inspect deployed names, not chezmoi attributes.
             # apply never executes the desktop scripts in this fixture.
-            fixture.chezmoi("apply", "--exclude=scripts")
+            applied = fixture.chezmoi("apply", "--exclude=scripts", check=False)
+            if applied.returncode:
+                errors.append({"file": "chezmoi apply", "profile": f"{arch}:{tools}",
+                               "error": applied.stderr})
+                continue
             for target in fixture.home.rglob("*.json"):
                 json.loads(target.read_text())
             commands = [["niri", "validate", "--config", str(fixture.home / ".config/niri/config.kdl")]]
