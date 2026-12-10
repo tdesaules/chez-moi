@@ -39,6 +39,12 @@ if [ ! -r "$MODEL" ]; then
     notify "Modèle absent. Lance pull-hf-models, puis réessaie."
     exit 1
 fi
+{{ range (get .llama "shards" | default list) -}}
+if [ ! -r "$(dirname "$MODEL")/{{ . }}" ]; then
+    notify "Fragment de modèle absent. Lance pull-hf-models, puis réessaie."
+    exit 1
+fi
+{{ end -}}
 {{ if hasKey .llama "projector" -}}
 if [ ! -r "{{ .chezmoi.homeDir }}/{{ .llama.models_dir }}/{{ .llama.projector }}" ]; then
     notify "Projecteur vision absent. Lance pull-hf-models, puis réessaie."

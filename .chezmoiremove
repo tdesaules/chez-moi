@@ -23,6 +23,10 @@
 .local/share/icons/lemonade.svg
 .local/share/icons/openwebui.svg
 .local/share/icons/llama-cpp.svg
+.local/share/icons/nanbeige.svg
+.local/share/icons/qwen.svg
+.local/share/icons/ripple.svg
+.local/share/icons/inkling.svg
 .config/distrobox/omnissa-horizon-client.desktop
 .config/distrobox/omnissa-horizon-thales.desktop
 .local/share/applications/omnissa-horizon-client.desktop

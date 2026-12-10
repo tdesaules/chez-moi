@@ -1,13 +1,14 @@
 llama:
-  image: ghcr.io/ggml-org/llama.cpp:server-vulkan
+  # Includes qwen4exp, nanbeige loop, ricursive and inkling2_loop.
+  image: ghcr.io/ggml-org/llama.cpp:server-vulkan@sha256:46577a1d625e50aeedfc3793538624e8af71518969a1b3f593a71d18a74e15bf
   service: nanbeige-server.service
   tray_service: nanbeige-tray.service
-  name: Nanbeige4.3-33B-Uncensored
-  icon: nanbeige
+  name: Nanbeige4.3 33B
+  icon: llama-local
   port: 50501
   models_dir: .local/share/huggingface/models
-  repo: dealignai/Nanbeige4.3-33B-UNCENSORED-GGUF
-  model: Nanbeige4.3-33B-UNCENSORED-Q4_K_M.gguf
+  repo: AtomicChat/Nanbeige4.3-33B-GGUF
+  model: Nanbeige4.3-33B-AD-Q4_K_M.gguf
   alias: nanbeige
   context_per_slot: 65536
   cache_type: q8_0
@@ -18,36 +19,33 @@ llama:
 qwen:
   service: qwen-server.service
   tray_service: qwen-tray.service
-  name: Qwen3.8-27B-Uncensored
-  icon: qwen
+  name: Qwen4 35B A3B Uncensored
   port: 50502
-  repo: dealignai/Qwen3.8-27B-UNCENSORED-GGUF
-  model: Qwen3.8-27B-CRACK-Q4_K_M.gguf
-  projector: mmproj-Qwen3.8-27B-f16.gguf
+  repo: AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF
+  model: Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
+  shards:
+    - Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00002-of-00002.gguf
+  projector: mmproj-Qwen4-35B-A3B-F16.gguf
   alias: qwen
   toggle: qwen-server-toggle
-  context_per_slot: 262144
+  context_per_slot: 32768
   cache_type: q8_0
 
 ripple:
   service: ripple-server.service
   tray_service: ripple-tray.service
-  name: Ripple-65B-Preview-Uncensored
-  icon: ripple
+  name: Ripple 65B Preview
   port: 50503
-  repo: dealignai/Ripple-65B-Preview-UNCENSORED-GGUF
-  model: Ripple-65B-Preview-UNCENSORED-Q4_K_M.gguf
+  repo: AtomicChat/Ripple-65B-Preview-GGUF
+  model: Ripple-65B-Preview-AD-Q4_K_M.gguf
   alias: ripple
   toggle: ripple-server-toggle
   context_per_slot: 131072
 
 inkling:
-  # Vulkan b12679: older cached server-vulkan images lack inkling2_loop.
-  image: ghcr.io/ggml-org/llama.cpp:server-vulkan@sha256:5766735f77edf02ca179264e71e18ed1466e9332912e30f88f7a4ccd0dc6d5b6
   service: inkling-server.service
   tray_service: inkling-tray.service
-  name: Inkling-2-Mini-Uncensored
-  icon: inkling
+  name: Inkling2 Mini Uncensored
   port: 50504
   repo: AtomicChat/Inkling-2-Mini-Uncensored-GGUF
   model: Inkling-2-Mini-Uncensored-AD-Q4_K.gguf
@@ -55,3 +53,14 @@ inkling:
   alias: inkling
   toggle: inkling-server-toggle
   context_per_slot: 32768
+
+nanbeige3b:
+  service: nanbeige3b-server.service
+  tray_service: nanbeige3b-tray.service
+  name: Nanbeige4.3 3B
+  port: 50505
+  repo: AtomicChat/Nanbeige4.3-3B-GGUF
+  model: Nanbeige4.3-3B-AD-Q4_K_M.gguf
+  alias: nanbeige3b
+  toggle: nanbeige3b-server-toggle
+  context_per_slot: 8192

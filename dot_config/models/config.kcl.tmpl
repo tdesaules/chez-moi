@@ -1,10 +1,16 @@
 download_dir = "{{ .chezmoi.homeDir }}/{{ .llama.models_dir }}"
 models = [
-{{ range list .llama .qwen .ripple .inkling }}
+{{ range $m := list .llama .qwen .ripple .inkling .nanbeige3b }}
     {
         repo = "{{ .repo }}"
         file = "{{ .model }}"
     }
+{{ range (get $m "shards" | default list) }}
+    {
+        repo = "{{ $m.repo }}"
+        file = "{{ . }}"
+    }
+{{ end }}
 {{ if hasKey . "projector" }}
     {
         repo = "{{ .repo }}"
