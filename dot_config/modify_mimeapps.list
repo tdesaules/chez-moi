@@ -1,0 +1,14 @@
+#!/usr/bin/python3
+import sys
+
+from gi.repository import GLib
+
+config = GLib.KeyFile()
+data = sys.stdin.read()
+if data:
+    config.load_from_data(data, len(data.encode()), GLib.KeyFileFlags.KEEP_COMMENTS)
+
+for mime in ("x-scheme-handler/http", "x-scheme-handler/https", "text/html", "application/xhtml+xml"):
+    config.set_string("Default Applications", mime, "zen-distrobox-zen-perso.desktop")
+
+sys.stdout.write(config.to_data()[0])

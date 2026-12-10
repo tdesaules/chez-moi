@@ -1,0 +1,140 @@
+#!/usr/bin/python3
+"""Reorder tiled windows with the ProArt PX13 DialPad in a Niri session."""
+import json
+import math
+import signal
+import subprocess
+import sys
+from time import monotonic
+
+from libevdev import Device, EV_ABS as A, EV_SYN as S
+
+STEP_DEGREES = 45
+STEP_PAUSE = 0.100
+TOUCHPAD = "/dev/input/px13-dialpad"
+
+
+def query(name):
+    return json.loads(subprocess.check_output(["niri", "msg", "--json", name], timeout=2))
+
+
+def action(*args):
+    subprocess.run(["niri", "msg", "action", *map(str, args)], check=True, timeout=2)
+
+
+def selected():
+    return next((s["active_window_id"] for s in query("workspaces") if s["is_focused"]), None)
+
+
+def position(w):
+    return w["layout"]["pos_in_scrolling_layout"]
+
+
+def step(target, direction):
+    wins = query("windows")
+    w = next((w for w in wins if w["id"] == target), None)
+    if not w or not position(w):
+        return
+    col = position(w)[0]
+    same = [v for v in wins if v["workspace_id"] == w["workspace_id"] and position(v)]
+    if not any(position(v)[0] == col + direction for v in same):
+        return
+    if selected() != target:
+        action("focus-window", "--id", target)
+    side = "right" if direction > 0 else "left"
+    if any(v["id"] != target and position(v)[0] == col for v in same):
+        action("consume-or-expel-window-" + side, "--id", target)
+    if selected() == target:
+        action("move-column-" + side)
+
+
+def led(active):
+    state = "on" if active else "off"
+    try:
+        subprocess.run(["/usr/bin/systemctl", "--system", "--no-ask-password",
+                        "start", f"px13-dialpad-led@{state}.service"], check=True, timeout=4)
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f"DialPad indicator unavailable: {error}", file=sys.stderr)
+
+
+def run(dev):
+    points = {}
+    slot = dev.current_slot
+    owner = wheel = last = target = None
+    grabbed = opened = False
+    try:
+        led(False)
+        print("Ready for horizontal reorder", flush=True)
+        for e in dev.events():
+            if e.matches(A.ABS_MT_SLOT):
+                slot = e.value
+            p = points.setdefault(slot, {})
+            if e.matches(A.ABS_MT_TRACKING_ID):
+                p["id"] = e.value
+            elif e.matches(A.ABS_MT_POSITION_X):
+                p["x"] = e.value
+            elif e.matches(A.ABS_MT_POSITION_Y):
+                p["y"] = e.value
+            elif e.matches(S.SYN_REPORT):
+                touches = {p["id"]: (p["x"], p["y"]) for p in points.values()
+                           if p.get("id", -1) >= 0 and "x" in p and "y" in p}
+                if owner is not None and owner not in touches:
+                    dev.ungrab()
+                    grabbed = False
+                    owner = wheel = last = None
+                    led(False)
+                    if opened:
+                        action("close-overview")
+                        opened = False
+                    continue
+                if owner is None:
+                    owner = next((i for i, (x, y) in touches.items() if x >= 3760 and y <= 250), None)
+                    if owner is None:
+                        continue
+                    dev.grab()
+                    grabbed = True
+                    target = selected()
+                    if not query("overview-state")["is_open"]:
+                        action("open-overview")
+                        opened = True
+                    led(True)
+                    distance = 0
+                    ready_at = 0
+                angles = {i: math.degrees(math.atan2(y-573, x-586)) for i, (x, y) in touches.items()
+                          if i != owner and 145 <= math.hypot(x-586, y-573) <= 540}
+                if wheel not in angles:
+                    wheel = next(iter(angles), None)
+                    last = angles.get(wheel)
+                if wheel is not None:
+                    angle = angles[wheel]
+                    delta = (angle-last+180) % 360 - 180
+                    last = angle
+                    if monotonic() < ready_at:
+                        continue
+                    distance += delta
+                    if abs(distance) >= STEP_DEGREES:
+                        direction = 1 if distance > 0 else -1
+                        step(target, direction)
+                        distance = 0
+                        ready_at = monotonic() + STEP_PAUSE
+    finally:
+        if grabbed:
+            dev.ungrab()
+        try:
+            if opened:
+                action("close-overview")
+        finally:
+            led(False)
+
+
+def stop(*_):
+    raise SystemExit
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, stop)
+    with open(TOUCHPAD, "rb") as fd:
+        dev = Device(fd)
+        if dev.name != "ASCF1A03:00 2808:0357 Touchpad":
+            sys.exit(f"Unexpected touchpad: {dev.name}")
+        run(dev)

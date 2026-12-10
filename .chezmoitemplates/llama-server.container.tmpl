@@ -4,6 +4,9 @@ After=network-online.target
 Wants=network-online.target
 Wants={{ .llama.tray_service }}
 ConditionPathExists={{ .chezmoi.homeDir }}/{{ .llama.models_dir }}/{{ .llama.model }}
+{{ range (get .llama "shards" | default list) -}}
+ConditionPathExists={{ $.chezmoi.homeDir }}/{{ $.llama.models_dir }}/{{ . }}
+{{ end -}}
 {{ if hasKey .llama "projector" -}}
 ConditionPathExists={{ .chezmoi.homeDir }}/{{ .llama.models_dir }}/{{ .llama.projector }}
 {{ end }}

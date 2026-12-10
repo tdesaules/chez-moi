@@ -95,6 +95,8 @@ init_hooks="curl --fail --location --retry 3 https://github.com/FilenCloudDienst
 init_hooks="dnf --assumeyes install /tmp/filen.rpm"
 exported_apps="{{ .chezmoi.homeDir }}/.config/distrobox/filen.desktop"
 
+{{/* OrcaSlicer reads the chezmoi-managed ~/.config/OrcaSlicer/user/default
+     presets from the shared home. No container init hook is required. */ -}}
 [orcaslicer-distrobox]
 image=quay.io/fedora/fedora:{{ .chezmoi.osRelease.versionID }}
 replace=true
@@ -128,7 +130,7 @@ hostname="freecad-distrobox"
 additional_packages="mesa-dri-drivers mesa-libGL mesa-vulkan-drivers qt6-qtwayland"
 additional_flags="--env APPIMAGE_EXTRACT_AND_RUN=1"
 {{- $fcad_version := .freecad }}
-init_hooks="curl --fail --location --retry 3 https://github.com/FreeCAD/FreeCAD/releases/download/{{ $fcad_version }}/FreeCAD_{{ $fcad_version }}-Linux-x86_64-py311.AppImage -o /tmp/freecad.AppImage && install -m 0755 /tmp/freecad.AppImage /usr/local/bin/freecad && rm /tmp/freecad.AppImage"
+init_hooks="curl --fail --location --retry 3 https://github.com/FreeCAD/FreeCAD/releases/download/{{ $fcad_version }}/FreeCAD_{{ $fcad_version }}-Linux-x86_64{{ if not (semverCompare ">=26.0.0" $fcad_version) }}-py311{{ end }}.AppImage -o /tmp/freecad.AppImage && install -m 0755 /tmp/freecad.AppImage /usr/local/bin/freecad && rm /tmp/freecad.AppImage"
 init_hooks="chmod +x /usr/local/bin/freecad"
 exported_bins="/usr/local/bin/freecad"
 exported_bins_path="{{ .chezmoi.homeDir }}/.local/bin"

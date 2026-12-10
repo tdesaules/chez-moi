@@ -59,7 +59,7 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
 - **DMS plugins are chezmoi externals**. Their release tags are pinned in
   `.chezmoidata/plugins.yaml` and updated together by Renovate. The externals and
   `run_onchange_after_03-dms-plugins.sh.tmpl` both use these tags. The pinentry
-  binary remains on mise `latest`; check binary/plugin compatibility on upgrades.
+  binary is pinned in mise; check binary/plugin compatibility on upgrades.
 - Shared logging helper: every script does
   `{{ include ".chezmoitemplates/functions.tmpl" }}`
   then calls `_log "<level>" "<msg>"` (levels: info/success/error/warning/...).
@@ -129,13 +129,13 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
   releases through the GitHub API. CI checks release assets with a GitHub token.
 - Exporting `GITHUB_TOKEN` for a command also covers `mise ls-remote` and
   `github:` backend calls. The current mise template does not provision it.
-- Other externals (`usage-specs`, `nvim`/LazyVim) use static archive URLs and don't hit
+- The `usage-specs` external uses a static archive URL and doesn't hit
   the rate limit.
 
 ## mise
 
 - Global tool list: `dot_config/mise/private_config.toml.tmpl`. Almost every CLI is a `github:*`
-  backend tool. Add new tools there (version `"latest"` unless pinning).
+  backend tool. Add new tools there with an exact release version.
 - `[settings.github]` has `github_attestations = false` — disables GitHub artifact
   attestation verification (sigstore TSA bug in mise, causes install failures for `github:*` tools).
 - `minimum_release_age_excludes = ["github:tdesaules/pinentry-dms"]` — exempts that tool
@@ -173,7 +173,8 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
   own repository-scoped installation token. No PAT or automerge.
 - Branch-push CI validates Renovate and checks assets using rendered chezmoi templates.
   If upstream changes an asset naming convention, update the template too.
-- Mise stays on `latest`. DNF/OS, OpenSCAD snapshots, branch externals and models
+- Renovate's mise manager tracks exact versions in `dot_config/mise/private_config.toml.tmpl`.
+  DNF/OS, OpenSCAD snapshots, branch externals and models
   retain their existing update strategies.
 
 ## CI and release contract
@@ -270,18 +271,16 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
 
 ## llama.cpp
 
-- `.chezmoidata/llama.yaml` defines four independent Vulkan servers, all with five slots:
-  - `llama` / `nanbeige-server.service`: DealignAI Nanbeige4.3-33B UNCENSORED
-    Q4_K_M, localhost 50501, 64K per slot (bounded for host memory).
-  - `qwen` / `qwen-server.service`: DealignAI Qwen3.8-27B UNCENSORED
-    (`CRACK-Q4_K_M` filename), localhost 50502, 256K per slot.
-  - `ripple` / `ripple-server.service`: DealignAI Ripple-65B-Preview UNCENSORED
-    Q4_K_M, localhost 50503, 128K per slot.
-  - `inkling` / `inkling-server.service`: AtomicChat Inkling 2 Mini Uncensored
-    AD-Q4_K with the F16 vision projector, localhost 50504, 32K per slot.
-    Requires llama.cpp b12600 or newer for `inkling2_loop`.
+- `.chezmoidata/llama.yaml` defines five AtomicChat models on one digest-pinned
+  Vulkan server image, with independent services and five slots per service:
+  - Nanbeige4.3 33B: AD-Q4_K_M, localhost 50501, 64K per slot.
+  - Qwen4 35B A3B Uncensored: AD-Q4_K_M, localhost 50502, 32K per slot.
+    Keep both shards together and pass only shard 1 to `--model`.
+  - Ripple 65B Preview: AD-Q4_K_M, localhost 50503, 128K per slot.
+  - Inkling2 Mini Uncensored: AD-Q4_K, localhost 50504, 32K per slot.
+  - Nanbeige4.3 3B: AD-Q4_K_M, localhost 50505, 8K per slot.
   All use Q8 KV cache and flash attention to reduce cache memory use.
-- Qwen/Ripple/Inkling wrappers merge their overrides with `llama` defaults using a deep copy.
+- Model wrappers merge their overrides with `llama` defaults using a deep copy.
   Shared implementations live in `.chezmoitemplates/llama-*` and `llama.desktop.tmpl`.
   Each model has a distinct launcher, toggle lock, tray ID, port and container name.
 - `dot_config/models/config.kcl.tmpl` downloads Nanbeige, Qwen, Ripple and Inkling.
@@ -301,13 +300,12 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
   Quickshell health panel is removed.
   The tray uses `/usr/bin/python3`, system PyGObject/Gio and GdkPixbuf,
   not mise Python. It re-registers when the tray watcher restarts.
-- Nanbeige uses an original north–south compass SVG; Ripple uses water ripples.
-  All four icons use Nord colors. Qwen's logo geometry comes from LobeHub,
-  with its MIT license included in the rendered SVG.
+- Launchers, notifications and trays use each model's Nord color from `llama.yaml`;
+  all five icons share the outline in `.chezmoitemplates/llama-icon.svg.tmpl`.
 - Context fitting is disabled to prevent silently reducing the requested capacity.
   Vulkan reports about 79 GiB accessible on this Strix Halo host, including shared
   memory (the kernel reports 32 GiB dedicated VRAM). Keep KV offloading enabled;
-  Nanbeige's dense attention requires about 34 GiB of Q8 KV for five 64K slots,
+  Nanbeige 33B's dense attention requires about 34 GiB of Q8 KV for five 64K slots,
   in addition to weights; its advertised 512K context is not the deployed capacity.
   Validate memory use and `/props` after changing context, parallelism, or backend.
 

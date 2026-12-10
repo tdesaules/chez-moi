@@ -12,10 +12,6 @@ export def --wrapped wlp [...args: string] {
     wl-paste ...$args
 }
 
-export def --wrapped book [...args: string] {
-    bookokrat ...$args
-}
-
 export def --wrapped cat [...args: string] {
     bat --style=plain ...$args
 }

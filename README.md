@@ -56,12 +56,14 @@ releases through the GitHub API.
 
 ### Renovate
 
-Nine Distrobox apps (`.chezmoidata/apps.yaml`) and two DMS plugins
-(`.chezmoidata/plugins.yaml`) receive update PRs from daily maintenance (04:00 UTC).
+Global mise tools (`dot_config/mise/private_config.toml.tmpl`), nine Distrobox
+apps (`.chezmoidata/apps.yaml`) and two DMS plugins (`.chezmoidata/plugins.yaml`)
+receive update PRs from daily maintenance (04:00 UTC). Renovate's mise manager
+reads the source template directly; OpenCode follows `@opencode/cli` on npm.
 The workflow also supports manual dispatch on `main`. Merge is manual; CI validates the
 Renovate configuration and verifies release assets from rendered templates.
 If an upstream filename changes (for example FreeCAD's Python suffix), update
-the template in the same PR. The pinentry binary remains on mise `latest`:
+the template in the same PR. The pinentry binary is pinned separately in mise:
 check its compatibility with the pinned plugin on upgrades.
 
 Maintenance uses the repository's `BOT_APP_ID` variable and
@@ -69,8 +71,8 @@ Maintenance uses the repository's `BOT_APP_ID` variable and
 Install the shared bot App on this repository and disable duplicate execution
 by the hosted Renovate App. Dependency rules live in `renovate.json`.
 
-After merging a PR, `chezmoi update` deploys the changes. Mise remains on
-`latest` via Topgrade. DNF/OS, OpenSCAD snapshots, branch externals and model
+After merging a PR, `chezmoi update` deploys the changes. Global mise tools use
+exact versions in `dot_config/mise/private_config.toml.tmpl`. DNF/OS, OpenSCAD snapshots, branch externals and model
 downloads retain their existing update strategies.
 
 ### CI and releases
