@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.0
 Name=Zen (Perso)
-Exec=zen-browser --profile "{{ .chezmoi.homeDir }}/.zen/perso" --name zen-perso %u
+Exec=zen-browser --profile {{ .chezmoi.homeDir }}/.zen/perso --name zen-perso %u
 Icon={{ .chezmoi.homeDir }}/.local/share/icons/zen.svg
 Type=Application
 MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;application/x-xpinstall;application/pdf;application/json;
