@@ -79,6 +79,11 @@ window-rule {
 }
 
 window-rule {
+    match app-id=r#"^dev\.zed\.Zed$"#
+    open-maximized-to-edges false
+}
+
+window-rule {
     match app-id="^xdg-desktop-portal-gtk$"
     open-floating true
     default-column-width { fixed 900; }
