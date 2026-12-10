@@ -1,0 +1,16 @@
+[Unit]
+Description=Reorder Niri windows with the ProArt PX13 DialPad
+PartOf=niri.service
+After=niri.service
+ConditionEnvironment=NIRI_SOCKET
+ConditionPathExists=/usr/libexec/px13-dialpad-led
+ConditionPathExists=/sys/bus/acpi/devices/ASCF1A03:00
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/bin/niri-dialpad-reorder
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=niri.service

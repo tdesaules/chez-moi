@@ -26,6 +26,7 @@ set -euo pipefail
 # {{ include ".chezmoidata/gopass.yaml" | sha256sum }}
 # {{ include "dot_local/bin/executable_gopass-age-usb-handler.tmpl" | sha256sum }}
 # {{ include "dot_local/bin/executable_gopass-age-selfheal.tmpl" | sha256sum }}
+# {{ include "dot_local/bin/executable_niri-dialpad-reorder" | sha256sum }}
 
 # Only operate on units owned by this source tree. The rendered inventory also
 # changes when a source unit is added or removed.
