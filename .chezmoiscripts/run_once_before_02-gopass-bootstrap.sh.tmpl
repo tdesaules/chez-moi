@@ -14,7 +14,7 @@ fi
 
 _log "info" "installing gopass and gh via mise..."
 {{- $tools := (includeTemplate "dot_config/mise/private_config.toml.tmpl" . | fromToml).tools }}
-if ! output=$(mise use -g github:gopasspw/gopass@{{ index $tools "github:gopasspw/gopass" }} github:cli/cli@{{ index $tools "github:cli/cli" }} 2>&1); then
+if ! output=$(mise use -g gopass@{{ $tools.gopass }} gh@{{ $tools.gh }} 2>&1); then
     echo "$output"
     _error_handler "mise tools installation"
 fi
