@@ -1,5 +1,8 @@
 sortie:
   project: tdesaules/chez-moi
+  app_id: 6175155
+  installation_id: 191842745
+  app_key: perso/key/github.com/tdesaules/tdesaules-sortie-bot
   github_secret: perso/token/github.com/tdesaules/8d0b103c-8d97-43d6-97b2-f825cff735be
   port: 7678
   workspace_dir: .local/share/sortie/workspaces

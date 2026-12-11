@@ -33,7 +33,9 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
 
 - **Commit changes locally** using [conventional commits](https://www.conventionalcommits.org/)
   (e.g. `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`).
-- **Never push from a local agent** — source pushes are done manually by the user.
+- **Local agents do not push**; the sole ticket-worker exception is the Sortie
+  publisher in its managed checkout, fast-forward only to the current issue's
+  `sortie/<number>` branch. Never publish directly to main, tags or other branches.
   The authorized CI release preparation creates and atomically pushes its own
   changelog commit and annotated SemVer tag after complete qualification.
 

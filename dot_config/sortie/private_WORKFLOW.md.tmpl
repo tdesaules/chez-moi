@@ -19,6 +19,16 @@ hooks:
     git clone --branch main "https://github.com/{{ .sortie.project }}.git" .
     git remote set-url --push origin /dev/null
     git switch -c "sortie/$SORTIE_ISSUE_IDENTIFIER"
+    printf '\n/.sortie/\n' >> .git/info/exclude
+    printf '%s\n' '#!/bin/sh' 'exec "$HOME/.local/bin/sortie-publish" progress' > .git/hooks/post-commit
+    chmod 0755 .git/hooks/post-commit
+    git config --local core.hooksPath .git/hooks
+
+comment_feed:
+  enabled: true
+reactions:
+  review_comments:
+    provider: github
 
 agent:
   kind: agent-client-protocol
@@ -41,8 +51,13 @@ server:
 {{ .issue.description }}
 
 Respecte AGENTS.md. Travaille uniquement dans le checkout de cette issue.
-Teste tes changements et crée un commit local. Ne pousse pas, n’ouvre pas de
-pull request et ne modifie pas le dépôt de travail principal.
-Quand le résultat est prêt, résume les contrôles et le SHA du commit pour la
-revue humaine, puis écris needs-human-review dans .sortie/status.
-Si le résultat demandé existe déjà, écris no-change-needed à la place.`}}
+Commite par étapes : le hook publie chaque commit sur ta branche Sortie et
+ouvre ou réutilise la même PR draft. Ne pousse jamais directement et ne fusionne
+pas. Si le hook échoue, corrige le problème puis relance sortie-publish progress.
+Traite les précisions de l’issue et les demandes de correction sur la même branche.
+Une fois le travail testé, transmets sur stdin à sortie-publish ready un résumé
+du changement, du SHA et des contrôles réellement effectués. Attends son succès
+avant d’écrire needs-human-review dans .sortie/status. En cas d’échec persistant
+signale le blocage, ne déclare pas le travail prêt.
+Si le résultat demandé existe déjà et qu’aucun changement n’est nécessaire,
+écris no-change-needed à la place.`}}

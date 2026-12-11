@@ -20,17 +20,28 @@ ses critères d’acceptation, ses tests attendus, ses livrables et `sortie-read
 2. Sortie sélectionne une issue à la fois, la passe à `sortie-in-progress` et
    clone `main` dans `~/.local/share/sortie/workspaces/`. Les reprises
    réutilisent le checkout de l’issue.
-3. Suivre la session sur <http://127.0.0.1:7678/ui/>. Le prompt demande des
-   tests, un commit local puis le passage à `sortie-review`. Il n’y a ni
-   publication de branche ni ouverture de PR. Les demandes de permission ACP
-   nécessitant une confirmation sont refusées en mode non interactif.
-4. La WebUI sert à suivre la session ; GitHub porte l’issue et ses labels.
-   La revue du code se fait dans le checkout local : `git status --short`,
-   `git diff origin/main...HEAD` pour le diff complet, puis les tests de l’issue. Pour le
-   récupérer depuis le clone principal, utiliser
-   `git fetch <chemin-du-checkout> HEAD` puis `git cherry-pick FETCH_HEAD`.
-   Récupérer le travail souhaité **avant** de fermer l’issue ou de lui donner
-   le label `sortie-done`, car Sortie peut nettoyer le workspace terminal.
+3. Le premier commit du checkout ouvre une PR draft vers `main` sous
+   `tdesaules-sortie-bot[bot]`. Le hook `post-commit` envoie les commits suivants
+   sur la même branche. La PR contient `Closes #<issue>` et son lien est publié
+   sur l’issue. La WebUI locale permet de suivre le travail en cours.
+4. Pour préciser le besoin, commenter l’issue : les commentaires admissibles
+   sont lus au tour suivant. Après les tests, le worker publie son résumé,
+   rend la PR prête à relire et remet l’issue à `sortie-review`. Les remarques
+   de ligne soumises via **Request changes** peuvent déclencher une correction
+   sur la même PR. Un commentaire libre de PR ne déclenche pas cette réaction.
+5. Relire puis fusionner sur GitHub si les vérifications passent. La fusion dans
+   `main` ferme l’issue liée ; l’agent ne fusionne ni ne pousse vers `main`.
+
+### Identités GitHub
+
+Le tracker conserve son jeton gopass pour le polling et les labels ; la
+publication utilise une autre identité, l’App. `sortie-publish` lit sa clé PEM
+multiligne dans gopass à chaque opération et signe en mémoire. Même lorsque
+l’App est installée sur tout le compte, chaque jeton d’installation demandé est
+limité au seul dépôt configuré. Le publisher ne stocke pas ce jeton dans Git.
+L’entrée gopass doit être accessible au compte du service (clé AGE disponible).
+Le préfixe de branche est une restriction du publisher, pas une permission
+GitHub. Les règles de protection de `main` sont gérées sur GitHub.
 
 ## Modifier le workflow
 

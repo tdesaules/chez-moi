@@ -1,0 +1,93 @@
+#!/usr/bin/python3
+"""Publish committed work from one managed GitHub issue; never merge."""
+import base64
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+from urllib.request import Request, urlopen
+
+PROJECT = {{ .sortie.project | toJson }}
+ROOT = Path({{ joinPath .chezmoi.homeDir .sortie.workspace_dir | toJson }})
+
+
+def token():
+    def encode(data):
+        return base64.urlsafe_b64encode(data).rstrip(b"=")
+    now = int(time.time())
+    jwt = encode(b'{"alg":"RS256","typ":"JWT"}') + b"." + encode(json.dumps({
+        "iss": "{{ .sortie.app_id }}", "iat": now - 60, "exp": now + 480,
+    }).encode())
+    fd = os.memfd_create("sortie-signing-key")
+    try:
+        with os.fdopen(os.dup(fd), "wb") as pem:
+            subprocess.run([Path.home() / ".local/share/mise/shims/gopass", "show",
+                            {{ .sortie.app_key | toJson }}], stdout=pem, check=True, cwd=Path.home())
+        os.lseek(fd, 0, os.SEEK_SET)
+        signature = subprocess.check_output(["/usr/bin/openssl", "dgst", "-sha256", "-sign",
+                                             f"/proc/self/fd/{fd}"], input=jwt, pass_fds=(fd,))
+    finally:
+        os.close(fd)
+    request = Request("https://api.github.com/app/installations/{{ .sortie.installation_id }}/access_tokens",
+                      data=json.dumps({"repositories": [PROJECT.split("/")[1]], "permissions":
+                                       {"contents": "write", "issues": "write", "pull_requests": "write"}}).encode(),
+                      headers={"Authorization": "Bearer " + (jwt + b"." + encode(signature)).decode(),
+                               "Content-Type": "application/json"})
+    with urlopen(request, timeout=20) as response:
+        return json.load(response)["token"]
+
+
+def main():
+    if sys.argv[1:] not in (["progress"], ["ready"]):
+        sys.exit("usage: sortie-publish progress|ready")
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GH_PROMPT_DISABLED="1")
+
+    def run(*args):
+        return subprocess.check_output(args, env=env, text=True).strip()
+
+    checkout = Path(run("git", "rev-parse", "--show-toplevel")).resolve()
+    issue = checkout.name
+    branch = f"sortie/{issue}"
+    remote = f"https://github.com/{PROJECT}.git"
+    if (checkout.parent != ROOT.resolve() or not re.fullmatch(r"[1-9][0-9]*", issue)
+            or run("git", "branch", "--show-current") != branch
+            or run("git", "remote", "get-url", "origin") != remote):
+        sys.exit("Not the configured Sortie checkout, repository and issue branch")
+    if run("git", "rev-list", "--count", "origin/main..HEAD") == "0":
+        sys.exit("No issue commit to publish")
+    env["GH_TOKEN"] = token()
+    owner, repo = PROJECT.split("/")
+    pulls = json.loads(run("gh", "api", f"repos/{PROJECT}/pulls?head={owner}:{branch}&base=main&state=all"))
+    if pulls and pulls[0]["state"] != "open":
+        sys.exit("Previous issue PR is closed; refusing to publish")
+    # No credential fallback to the user's account or configured push refspecs.
+    run("git", "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
+        "push", "--no-follow-tags", "--recurse-submodules=no", remote, f"HEAD:refs/heads/{branch}")
+    if not pulls:
+        title = run("gh", "issue", "view", issue, "-R", PROJECT, "--json", "title", "--jq", ".title")
+        url = run("gh", "pr", "create", "-R", PROJECT, "--base", "main", "--head", branch,
+                  "--draft", "--title", title, "--body", f"Closes #{issue}\n")
+        number = int(url.rsplit("/", 1)[1])
+        run("gh", "issue", "comment", issue, "-R", PROJECT, "--body", f"PR de suivi : {url}")
+    else:
+        number = pulls[0]["number"]
+    metadata = checkout / ".sortie/scm.json"
+    metadata.parent.mkdir(exist_ok=True)
+    metadata.write_text(json.dumps(dict(owner=owner, repo=repo, pr_number=number, branch=branch,
+                                        sha=run("git", "rev-parse", "HEAD"))) + "\n")
+    if sys.argv[1] == "ready":
+        summary = sys.stdin.read().strip()
+        if not summary:
+            sys.exit("A review summary with actual test results is required on stdin")
+        subprocess.run(["gh", "pr", "comment", str(number), "-R", PROJECT, "--body-file", "-"],
+                       input=summary, text=True, env=env, check=True)
+        if not pulls or pulls[0]["draft"]:
+            run("gh", "pr", "ready", str(number), "-R", PROJECT)
+    print(f"https://github.com/{PROJECT}/pull/{number}")
+
+
+if __name__ == "__main__":
+    main()
