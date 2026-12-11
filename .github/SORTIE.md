@@ -7,6 +7,10 @@ restent disponibles. Une session ACP n’est pas une conversation TUI existante.
 
 ## Confier une issue
 
+Depuis OpenCode dans ce dépôt, la skill de projet `sortie` sait préparer ou
+publier le ticket. « Prépare un brouillon Sortie pour … » n’écrit rien sur
+GitHub ; « Délègue à Sortie … » publie le ticket avec son label d’entrée.
+
 1. Décrire le résultat attendu dans une issue ouverte et ajouter `sortie-ready`.
 2. Sortie sélectionne une issue à la fois, la passe à `sortie-in-progress` et
    clone `main` dans `~/.local/share/sortie/workspaces/`. Les reprises
@@ -46,3 +50,12 @@ Le dry-run interroge GitHub sans distribuer de ticket. Pour suspendre
 l’orchestration : `systemctl --user stop sortie.service` ; pour reprendre :
 `systemctl --user start sortie.service`. Redémarrer le service après un
 changement du port ou de l’unité.
+
+## Plusieurs dépôts
+
+Sortie charge un fichier de workflow par processus. Ici, une seule instance
+surveille `tdesaules/chez-moi`. Pour ajouter un dépôt, on peut mutualiser le
+template chezmoi et rendre un fichier par dépôt : projet GitHub, URL et branche
+de clonage, labels, prompt et droits adaptés. Lancer chaque fichier avec sa
+propre instance systemd, sa base SQLite, sa racine de workspaces et son port.
+Le binaire OpenCode et les skills globales peuvent rester communs.
