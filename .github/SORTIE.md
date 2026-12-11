@@ -7,7 +7,7 @@ restent disponibles. Une session ACP n’est pas une conversation TUI existante.
 
 ## Confier une issue
 
-Depuis OpenCode dans ce dépôt, la skill de projet `sortie` sait préparer ou
+Depuis OpenCode, la skill partagée `sortie` de `tdesaules/skills` sait préparer ou
 publier le ticket. « Prépare un brouillon Sortie pour … » n’écrit rien sur
 GitHub ; « Délègue à Sortie … » publie le ticket avec son label d’entrée.
 
