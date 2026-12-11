@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.0
 Name=Sortie (Web)
-Exec=chromium-browser --profile-directory=sortie --app=http://127.0.0.1:{{ .sortie.port }}
+Exec=chromium-browser "--user-data-dir={{ .chezmoi.homeDir }}/.local/share/sortie/chromium" --profile-directory=sortie "--load-extension={{ .chezmoi.homeDir }}/.config/chromium/extensions/sortie-nord" --app=http://127.0.0.1:{{ .sortie.port }}
 StartupWMClass=chrome-127.0.0.1__-sortie
 Icon={{ .chezmoi.homeDir }}/.local/share/icons/sortie.svg
 Type=Application

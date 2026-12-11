@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Sortie Nord",
+  "version": "1.0.0",
+  "description": "Palette Nord pour le tableau de bord Sortie local.",
+  "content_scripts": [{
+    "matches": ["http://127.0.0.1/ui/*"],
+    "include_globs": ["http://127.0.0.1:{{ .sortie.port }}/ui/*"],
+    "css": ["nord.css"],
+    "run_at": "document_start"
+  }]
+}
