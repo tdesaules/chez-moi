@@ -1,4 +1,5 @@
 """Shared IO for fixed-operation CI actions; no runtime operation dispatcher."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -30,6 +31,22 @@ def write_json(path, value):
     path = ROOT / path
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2) + "\n")
+
+
+def generate_changelog(version):
+    """Render the candidate once; the release workflow lints this exact artifact."""
+    candidate = ROOT / ".build/CHANGELOG.md"
+    candidate.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git-cliff", "--config", "cliff.toml", "--tag", version,
+                    "--output", str(candidate)], cwd=ROOT, check=True)
+    return hashlib.sha256(candidate.read_bytes()).hexdigest()
+
+
+def qualified_changelog(plan):
+    data = (ROOT / ".build/CHANGELOG.md").read_bytes()
+    if not data.strip() or hashlib.sha256(data).hexdigest() != plan.get("changelog_sha256"):
+        raise ValueError("Changelog candidate differs from the release plan or is empty")
+    return data
 
 
 def api(path, payload=None, method=None):

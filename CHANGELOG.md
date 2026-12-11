@@ -509,4 +509,3 @@ All notable changes are documented using [Keep a Changelog](https://keepachangel
 - Avoid repeating OAuth after bootstrap script updates
 
 [1.0.0]: https://github.com/tdesaules/chez-moi/releases/tag/1.0.0
-

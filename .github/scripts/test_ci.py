@@ -11,7 +11,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 from check_release_assets import targets
-from ci_common import increment, validate_receipts
+from ci_common import generate_changelog, increment, qualified_changelog, validate_receipts
 from plan_ci import changed_files
 import ci_common
 import plan_ci
@@ -201,13 +201,24 @@ class PlanEventTests(unittest.TestCase):
             self.run_git("-c", "commit.gpgsign=false", "commit", "--allow-empty", "-m", subject)
             plan = self.plan("prepare")
             self.assertEqual(plan["version"], expected)
-        notes = subprocess.check_output([
-            "git-cliff", "--config", "cliff.toml", "--tag", "2.0.0"],
-            cwd=self.root, env=self.env, text=True)
+        with patch.object(ci_common, "ROOT", self.root):
+            candidate_plan = {"changelog_sha256": generate_changelog("2.0.0")}
+            notes = qualified_changelog(candidate_plan).decode()
+            candidate = self.root / ".build/CHANGELOG.md"
+            self.assertFalse((self.root / "CHANGELOG.md").exists())
+            with self.assertRaises(ValueError):
+                qualified_changelog({})
+            candidate.write_bytes(candidate.read_bytes() + b"\n")
+            with self.assertRaises(ValueError):
+                qualified_changelog(candidate_plan)
+            candidate.unlink()
+            with self.assertRaises(FileNotFoundError):
+                qualified_changelog(candidate_plan)
         self.assertIn("BREAKING", notes)
         self.assertIn("### Added", notes)
         self.assertIn("### Changed", notes)
         self.assertIn("/compare/1.0.0...2.0.0\n\n## [1.0.0]", notes)
+        self.assertTrue(notes.endswith("/releases/tag/1.0.0\n"))
 
     def test_git_cliff_breaking_changes_override_routine_types(self):
         for previous, subject, expected in [

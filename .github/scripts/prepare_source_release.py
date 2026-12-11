@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from ci_common import ROOT, STABLE, git, require_main, validate_receipts, write_json
+from ci_common import ROOT, STABLE, git, qualified_changelog, require_main, validate_receipts, write_json
 
 
 def main():
@@ -19,6 +19,7 @@ def main():
     validate_receipts(plan, ROOT / ".build/qualified")
     if git("status", "--porcelain", "--untracked-files=no"):
         raise ValueError("Release requires a clean checkout")
+    changelog = qualified_changelog(plan)
     # No credentials are persisted to the remote or repository configuration.
     with tempfile.TemporaryDirectory(prefix="release-auth-") as directory:
         askpass = Path(directory) / "askpass"
@@ -37,8 +38,7 @@ def main():
             raise ValueError("main advanced; refusing stale release")
         if authenticated("ls-remote", remote, f"refs/tags/{version}"):
             raise ValueError("Tag already exists; refusing to move it")
-        subprocess.run(["git-cliff", "--config", "cliff.toml", "--tag", version,
-                        "--output", "CHANGELOG.md"], cwd=ROOT, check=True)
+        (ROOT / "CHANGELOG.md").write_bytes(changelog)
         git("add", "--", "CHANGELOG.md")
         if git("diff", "--cached", "--name-only") != "CHANGELOG.md":
             raise ValueError("Unexpected staged release changes")
