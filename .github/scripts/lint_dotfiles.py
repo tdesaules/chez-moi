@@ -93,7 +93,7 @@ def main():
             # Executable existence is checked without starting services.
             shims = fixture.home / ".local/share/mise/shims"
             shims.mkdir(parents=True, exist_ok=True)
-            for name in ("gopass", "filen-cli"):
+            for name in ("gopass", "filen-cli", "sortie"):
                 stub = shims / name
                 stub.write_text("#!/bin/sh\nexit 0\n")
                 stub.chmod(0o755)

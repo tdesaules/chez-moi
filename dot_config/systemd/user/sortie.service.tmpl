@@ -1,0 +1,17 @@
+[Unit]
+Description=Sortie — GitHub Issues with OpenCode ACP
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+StateDirectory=sortie
+StateDirectoryMode=0700
+WorkingDirectory=%S/sortie
+UMask=0077
+Environment="PATH=%h/.local/share/mise/shims:%h/.local/bin:/usr/local/bin:/usr/bin"
+ExecStart="{{ .chezmoi.homeDir }}/.local/share/mise/shims/sortie" "%h/.config/sortie/WORKFLOW.md"
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

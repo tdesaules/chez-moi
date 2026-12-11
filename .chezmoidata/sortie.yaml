@@ -1,0 +1,6 @@
+sortie:
+  project: tdesaules/chez-moi
+  github_secret: perso/token/github.com/tdesaules/8d0b103c-8d97-43d6-97b2-f825cff735be
+  port: 7678
+  workspace_dir: .local/share/sortie/workspaces
+  state_dir: .local/state/sortie

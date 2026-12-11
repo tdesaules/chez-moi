@@ -1,0 +1,48 @@
+---
+tracker:
+  kind: github
+  project: {{ .sortie.project | quote }}
+  api_key: {{ gopass .sortie.github_secret | trim | toJson }}
+  active_states: [sortie-ready, sortie-in-progress]
+  in_progress_state: sortie-in-progress
+  handoff_state: sortie-review
+  terminal_states: [sortie-done]
+
+polling:
+  interval_ms: 120000
+workspace:
+  root: {{ joinPath .chezmoi.homeDir .sortie.workspace_dir | quote }}
+db_path: {{ joinPath .chezmoi.homeDir .sortie.state_dir "sortie.db" | quote }}
+hooks:
+  after_create: |
+    set -eu
+    git clone --branch main "https://github.com/{{ .sortie.project }}.git" .
+    git remote set-url --push origin /dev/null
+    git switch -c "sortie/$SORTIE_ISSUE_IDENTIFIER"
+
+agent:
+  kind: agent-client-protocol
+  command: [opencode, acp]
+  max_concurrent_agents: 1
+  max_sessions: 2
+  max_turns: 3
+agent-client-protocol:
+  permissions: deny-all
+notifications:
+  - kind: tracker_comment
+    events: [budget.held]
+server:
+  host: 127.0.0.1
+  port: {{ .sortie.port }}
+---
+
+{{`Travaille sur l’issue {{ .issue.identifier }} : {{ .issue.title }}
+
+{{ .issue.description }}
+
+Respecte AGENTS.md. Travaille uniquement dans le checkout de cette issue.
+Teste tes changements et crée un commit local. Ne pousse pas, n’ouvre pas de
+pull request et ne modifie pas le dépôt de travail principal.
+Quand le résultat est prêt, résume les contrôles et le SHA du commit pour la
+revue humaine, puis écris needs-human-review dans .sortie/status.
+Si le résultat demandé existe déjà, écris no-change-needed à la place.`}}
