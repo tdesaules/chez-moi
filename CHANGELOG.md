@@ -4,6 +4,14 @@ All notable changes are documented using [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-11
+
+### Fixed
+
+- Promote the checked changelog candidate
+
+[1.2.1]: https://github.com/tdesaules/chez-moi/compare/1.2.0...1.2.1
+
 ## [1.2.0] - 2026-12-11
 
 ### Added
