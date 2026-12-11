@@ -5,6 +5,11 @@ les deux minutes. Il lance le binaire local `opencode acp` avec le compte de
 l’utilisateur : sa configuration OpenCode, ses fournisseurs et ses skills
 restent disponibles. Une session ACP n’est pas une conversation TUI existante.
 
+Sortie est une CLI du catalogue global mise. L’étape `Mise` de Topgrade
+installe les versions déclarées ; systemd utilise le shim `sortie` pour lancer
+le binaire installé. Après une mise à jour, redémarrer `sortie.service` quand
+aucun ticket n’est en cours pour utiliser la nouvelle version.
+
 ## Confier une issue
 
 Depuis OpenCode, demander « Crée une issue Sortie GitHub pour … ». La skill
@@ -19,7 +24,9 @@ ses critères d’acceptation, ses tests attendus, ses livrables et `sortie-read
    tests, un commit local puis le passage à `sortie-review`. Il n’y a ni
    publication de branche ni ouverture de PR. Les demandes de permission ACP
    nécessitant une confirmation sont refusées en mode non interactif.
-4. Examiner le commit dans ce checkout (`git log -1`, `git show`). Pour le
+4. La WebUI sert à suivre la session ; GitHub porte l’issue et ses labels.
+   La revue du code se fait dans le checkout local : `git status --short`,
+   `git diff origin/main...HEAD` pour le diff complet, puis les tests de l’issue. Pour le
    récupérer depuis le clone principal, utiliser
    `git fetch <chemin-du-checkout> HEAD` puis `git cherry-pick FETCH_HEAD`.
    Récupérer le travail souhaité **avant** de fermer l’issue ou de lui donner
