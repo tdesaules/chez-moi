@@ -7,9 +7,9 @@ restent disponibles. Une session ACP n’est pas une conversation TUI existante.
 
 ## Confier une issue
 
-Depuis OpenCode, la skill partagée `sortie` de `tdesaules/skills` sait préparer ou
-publier le ticket. « Prépare un brouillon Sortie pour … » n’écrit rien sur
-GitHub ; « Délègue à Sortie … » publie le ticket avec son label d’entrée.
+Depuis OpenCode, demander « Crée une issue Sortie GitHub pour … ». La skill
+partagée vérifie les prérequis et les doublons, puis publie le ticket avec
+ses critères d’acceptation, ses tests attendus, ses livrables et `sortie-ready`.
 
 1. Décrire le résultat attendu dans une issue ouverte et ajouter `sortie-ready`.
 2. Sortie sélectionne une issue à la fois, la passe à `sortie-in-progress` et
