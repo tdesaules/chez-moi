@@ -4,6 +4,62 @@ All notable changes are documented using [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-11
+
+### Added
+
+- Add the Inkling 2 Mini AD-Q4_K vision server
+
+- Default to DuckDuckGo across profiles
+
+- Append new tabs to the workspace
+
+- Save downloads in the lowercase download directory
+
+- Version Ender-3 V3 presets for Distrobox
+
+- Add lfk from GitHub
+
+- Pin global tools and add the GitLab CLI
+
+- Serve five AtomicChat models with a shared llama icon
+
+- Distinguish model icons with Nord colors
+
+- Use the inner Qwen mark for model icons
+
+- Reorder windows with the PX13 DialPad
+
+### Fixed
+
+- Separate adjacent changelog sections
+
+- Launch Big Picture in a borderless Gamescope window
+
+- Reduce the client scale inside Gamescope
+
+- Fullscreen games at the physical display resolution
+
+- Recognize Hugging Face snapshots under symlinked home directories
+
+- Keep PLA-Matte beds at 60 °C throughout prints
+
+- Anchor corners with automatic mouse ears
+
+- Open web links with Zen Perso
+
+- Pass the personal profile path without literal quotes
+
+- Keep Zed windows inside the normal margins
+
+- Track pinned tools in the mise source template
+
+- Resolve the FreeCAD 26 AppImage name
+
+- Provide GLib for chezmoi apply checks
+
+[1.2.0]: https://github.com/tdesaules/chez-moi/compare/1.1.0...1.2.0
+
 ## [1.1.0] - 2026-11-21
 
 ### Added
@@ -453,3 +509,4 @@ All notable changes are documented using [Keep a Changelog](https://keepachangel
 - Avoid repeating OAuth after bootstrap script updates
 
 [1.0.0]: https://github.com/tdesaules/chez-moi/releases/tag/1.0.0
+
