@@ -187,10 +187,9 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
   `workflow_dispatch` on `main`, with no inputs or initial-version override.
   Git-cliff computes the version automatically; the tag triggers publication.
   Development CI never dispatches release preparation.
-- Helpers and regression tests live in `.github/scripts/`; `.github/CI.md`
-  documents credentials, event gates and the temporary dedicated source-action
-  bridge. Do not claim catalog activation until its images are published and
-  local `uses:` references have been replaced by qualified catalog references.
+- Helpers and regression tests live in `.github/scripts/`. Custom operations
+  use SHA-pinned Docker actions from `tdesaules/github-actions`; do not recreate
+  action wrappers here. `.github/CI.md` documents the pins and event gates.
 - Security findings/tool errors remain advisory; functional failures and missing
   qualification receipts block release.
 

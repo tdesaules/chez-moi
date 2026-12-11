@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 
-from ci_common import ROOT, STABLE, git, increment, output, previous_version, require_main, write_json
+from ci_common import ROOT, STABLE, generate_changelog, git, increment, output, previous_version, require_main, write_json
 
 
 def changed_files(before, after):
@@ -74,6 +74,9 @@ def main():
         "markdownlint": [p for p in existing if p.endswith(".md")],
         "hadolint": [p for p in existing if p.endswith("/Containerfile")],
     }
+    if mode == "prepare" and version:
+        changelog_digest = generate_changelog(version)
+        groups["markdownlint"].append(".build/CHANGELOG.md")
     for name, files in groups.items():
         if files:
             lint.append({"id": name, "files": files, "runner": "ubuntu-24.04",
@@ -83,10 +86,10 @@ def main():
         any(not p.endswith(".md") for p in paths))
     if runtime:
         lint.append({"id": "chezmoi", "files": existing, "runner": "ubuntu-24.04",
-                     "action_path": ".github/actions/lint-chezmoi"})
+                     "action_path": "lint/chezmoi"})
     if "renovate.json" in existing:
         lint.append({"id": "renovate", "files": ["renovate.json"], "runner": "ubuntu-24.04",
-                     "action_path": ".github/actions/validate-renovate"})
+                     "action_path": "lint/renovate"})
     tests = [{"arch": arch, "runner": runner} for arch, runner in (
         ("amd64", "ubuntu-24.04"), ("arm64", "ubuntu-24.04-arm"))] if runtime else []
     if mode == "development":
@@ -103,9 +106,12 @@ def main():
         "has_assets": runtime and (mode != "development" or any(
             p.startswith((".chezmoidata/apps", ".chezmoidata/plugins", ".chezmoidata/openscad",
                           ".chezmoiexternal", ".chezmoitemplates/distrobox",
-                          "dot_config/distrobox", ".github/scripts/check_release_assets"))
+                          "dot_config/distrobox", ".github/scripts/check_release_assets",
+                          ".github/workflows/"))
             for p in paths)),
     }
+    if mode == "prepare" and version:
+        plan["changelog_sha256"] = changelog_digest
     write_json(".build/plan.json", plan)
     for key, value in plan.items():
         if key not in ("schema_version", "files", "comparison_before"):

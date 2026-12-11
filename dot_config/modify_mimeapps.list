@@ -1,14 +1,16 @@
 #!/usr/bin/python3
 import sys
 
-from gi.repository import GLib
-
-config = GLib.KeyFile()
-data = sys.stdin.read()
-if data:
-    config.load_from_data(data, len(data.encode()), GLib.KeyFileFlags.KEEP_COMMENTS)
-
-for mime in ("x-scheme-handler/http", "x-scheme-handler/https", "text/html", "application/xhtml+xml"):
-    config.set_string("Default Applications", mime, "zen-distrobox-zen-perso.desktop")
-
-sys.stdout.write(config.to_data()[0])
+# Edit only the default handlers: other groups can contain the very same MIME
+# keys, and rewriting the whole key file would discard desktop/user comments.
+handlers = ("x-scheme-handler/http", "x-scheme-handler/https", "text/html", "application/xhtml+xml")
+section = "[Default Applications]"
+lines = sys.stdin.read().splitlines()
+start = next((i + 1 for i, line in enumerate(lines) if line.strip() == section), None)
+if start is None:
+    lines.extend(["", section] if lines else [section])
+    start = len(lines)
+end = next((i for i in range(start, len(lines)) if lines[i].strip().startswith("[")), len(lines))
+group = [line for line in lines[start:end] if line.partition("=")[0].strip() not in handlers]
+lines[start:end] = [*(f"{key}=zen-distrobox-zen-perso.desktop" for key in handlers), *group]
+sys.stdout.write("\n".join(lines) + "\n")

@@ -11,7 +11,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 from check_release_assets import targets
-from ci_common import generate_changelog, increment, qualified_changelog, validate_receipts
+from ci_common import increment, qualified_changelog, validate_receipts
 from plan_ci import changed_files
 import ci_common
 import plan_ci
@@ -169,6 +169,14 @@ class PlanEventTests(unittest.TestCase):
         self.assertFalse(plan["has_tests"])
         self.assertFalse(plan["has_images"])
 
+    def test_workflow_only_change_selects_asset_check(self):
+        workflow = self.root / ".github/workflows/maintenance.yml"
+        workflow.parent.mkdir(parents=True)
+        workflow.write_text("name: maintenance\n")
+        self.run_git("add", ".github/workflows/maintenance.yml")
+        self.run_git("-c", "commit.gpgsign=false", "commit", "-m", "ci: change catalog pin")
+        self.assertTrue(self.plan("development", before=self.source)["has_assets"])
+
     def test_rewritten_branch_qualifies_current_tree(self):
         plan = self.plan("development", before="a" * 40)
         self.assertEqual(plan["files"], ["README.md", "cliff.toml"])
@@ -202,7 +210,9 @@ class PlanEventTests(unittest.TestCase):
             plan = self.plan("prepare")
             self.assertEqual(plan["version"], expected)
         with patch.object(ci_common, "ROOT", self.root):
-            candidate_plan = {"changelog_sha256": generate_changelog("2.0.0")}
+            candidate_plan = plan
+            markdown = next(row for row in plan["lint_matrix"]["include"] if row["id"] == "markdownlint")
+            self.assertIn(".build/CHANGELOG.md", markdown["files"])
             notes = qualified_changelog(candidate_plan).decode()
             candidate = self.root / ".build/CHANGELOG.md"
             self.assertFalse((self.root / "CHANGELOG.md").exists())

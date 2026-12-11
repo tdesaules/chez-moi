@@ -39,6 +39,18 @@ class DotfilesTests(unittest.TestCase):
         pairs = json.loads(self.fixture.render("dot_config/filen-cli/syncPairs.json.tmpl"))
         self.assertEqual(pairs[0]["local"], "/var/home/user with spaces/document")
 
+    def test_browser_defaults_preserve_unmanaged_mime_entries(self):
+        modifier = self.fixture.source / "dot_config/modify_mimeapps.list"
+        def modify(text):
+            return subprocess.check_output(["/usr/bin/python3", modifier], input=text, text=True)
+        other = "[Added Associations]\ntext/html=other.desktop;\n"
+        result = modify("[Default Applications]\ntext/html=old.desktop\n# user choice\n"
+                        "image/png=viewer.desktop\n" + other)
+        self.assertIn("text/html=zen-distrobox-zen-perso.desktop\n", result)
+        self.assertNotIn("old.desktop", result)
+        self.assertIn("# user choice\nimage/png=viewer.desktop\n" + other, result)
+        self.assertEqual(modify(result), result)
+
     def test_opencode_preserves_terminal_preferences(self):
         f = self.fixture
         cli = f.home / ".config/opencode/cli.json"

@@ -1,7 +1,0 @@
-FROM docker.io/library/golang:1.27.5-alpine3.24@sha256:b06f2e2c1335c73a9a528db388690cf5190e2d93d1352bfe962ddd2cfc21b968 AS build
-WORKDIR /src
-COPY main.go main_test.go ./
-RUN go test main.go main_test.go && CGO_ENABLED=0 go build -trimpath -o /entrypoint main.go
-FROM scratch
-COPY --from=build /entrypoint /entrypoint
-ENTRYPOINT ["/entrypoint"]

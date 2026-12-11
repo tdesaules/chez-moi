@@ -20,7 +20,9 @@ Development CI does not trigger preparation and needs only source-read permissio
 Release and maintenance retain separate manual entrypoints, both restricted to
 `main`, as required by the shared three-workflow contract.
 
-Preparation verifies source-bound native receipts, updates `CHANGELOG.md`, and
+Preparation renders `.build/CHANGELOG.md` in `check` and uploads it with the
+plan. The Markdown lint job checks this candidate. After the native tests,
+preparation verifies the receipts and candidate SHA-256, installs those bytes as `CHANGELOG.md`, and
 atomically pushes the changelog commit and a new annotated tag using a bot App
 installation token. A lease rejects concurrent changes to `main`. The resulting
 tag run requalifies the full source and publishes the GitHub Release. Releases
@@ -91,34 +93,18 @@ reports are advisory, including tool failures. They do not qualify or scan the
 host's installed Quadlet images. GitHub artifact retention uses the repository
 default; receipts from expired runs cannot authorize publication.
 
-## Temporary source-action bridge
+## Action catalog
 
-Published catalog actions are pinned to commit
-`727e561c44b938c184dd51eea33b816fe99c37ac` (1.6.3), with their own image digests.
-The dotfiles-specific operations do not yet have published catalog interfaces.
-Their dedicated Docker actions currently live in `.github/actions/`, each with
-a fixed Go entrypoint, adjacent Containerfile and an operation-specific helper
-under `.github/scripts/`. `Dockerfile` is a symlink for GitHub's source-action
-loader. These unreleased images are built at invocation.
+The three workflows use `tdesaules/github-actions` at
+`be037a8ee89b4431dde66fe72c482b5e9c66d137` (1.9.0). Each custom action
+references a GHCR image by digest. The catalog owns the wrappers, Go tests and
+container recipes; this repository owns the dotfiles-specific Python helpers.
+Changes to workflow references select rendered asset checks on branch pushes.
 
-This is a bootstrap bridge, **not completed catalog activation**. Removal requires:
-
-1. Port each required operation into `tdesaules/github-actions` with its tests.
-2. Qualify the exact native AMD64/ARM64 images, runtime dependencies and licenses.
-3. Publish those exact candidates and record their verified digests.
-4. Replace every local action reference here with a named released catalog action.
-5. Observe the complete hosted main, preparation, tag and maintenance paths.
-
-No placeholder registry digests or unqualified remote action paths are used.
-Runtime bases are Fedora 45 (Python, Git, chezmoi and distro runtime dependencies)
-and scratch for the static maintenance event validator. Renovate validation
-inherits the verified Fedora-based catalog runtime used by maintenance.
-The git-cliff donor is build-only; the resulting runtime is Fedora.
-
-Validate base references against the registry, including the AMD64/ARM64 index,
-before updating a pin. For local build verification use `podman build
---pull=always --no-cache`: a cached image can still build after its manifest
-becomes unavailable to a fresh GitHub runner.
+Before upgrading the pin, verify both native platforms in the image indexes
+and run the rendering and qualification helpers in the candidate images.
+The MIME defaults modifier uses only the Python standard library: offline
+round trips do not require PyGObject or a running desktop session.
 
 ## Adding checks
 

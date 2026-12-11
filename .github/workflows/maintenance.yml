@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - name: Validate maintenance event
         id: guard
-        uses: ./.github/actions/validate-maintenance
+        uses: tdesaules/github-actions/check/test-maintenance-event@be037a8ee89b4431dde66fe72c482b5e9c66d137 # 1.9.0
       - name: Create repository-scoped bot token
         id: app
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
@@ -35,7 +35,7 @@ jobs:
           token: ${{ steps.app.outputs.token }}
       - name: Check rendered release assets
         if: ${{ !cancelled() && steps.guard.outcome == 'success' }}
-        uses: ./.github/actions/check-assets
+        uses: tdesaules/github-actions/check/test-chezmoi-assets@be037a8ee89b4431dde66fe72c482b5e9c66d137 # 1.9.0
         with:
           token: ${{ github.token }}
       - name: Check documentation links
