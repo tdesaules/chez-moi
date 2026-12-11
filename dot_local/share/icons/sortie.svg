@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 1254 1254">
   <title>Sortie</title>
-  <rect x="3" y="3" width="58" height="58" rx="14" fill="#2e3440"/>
-  <path d="M12 30 51 13 36 52l-7-16-17-6Z" fill="#88c0d0"/>
-  <path d="m29 36 14-15" fill="none" stroke="#2e3440" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="626" cy="627" r="614" fill="#29303f"/>
+  <path fill="#7ac6e7" d="M439 274h248L450 516l222 225H423L198 516Z"/>
+  <path fill="#7ca1cd" d="M577 516h253l226 225-231 238H572l231-238Z"/>
+  <path fill="#92c3c4" d="M769 274h288L941 397H648ZM316 856h296L491 979H198Z"/>
 </svg>
