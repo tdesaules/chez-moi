@@ -1,9 +1,11 @@
 opencode:
   openai:
-    # Catalog snapshot: explicitly hide models other than Astra/Sol 6.2.
+    # Catalog snapshot: explicitly hide models other than Astra 6.3.
     disabled_models:
+      - gpt-6.2-astra
       - gpt-6.2-astra-fast
       - gpt-6.2-astra-ultrafast
+      - gpt-6.2-sol
       - gpt-6.2-sol-fast
       - gpt-6.2-sol-ultrafast
       - gpt-6-cyber

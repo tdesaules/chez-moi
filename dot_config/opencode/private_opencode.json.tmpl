@@ -11,12 +11,8 @@
 {{- range .opencode.openai.disabled_models }}
         {{ . | toJson }}: { "disabled": true },
 {{- end }}
-        "gpt-6.2-astra": {
-          "name": "gpt-6.2-astra",
-          "limit": {{ .opencode.openai.limit | toJson }}
-        },
-        "gpt-6.2-sol": {
-          "name": "gpt-6.2-sol",
+        "gpt-6.3-astra": {
+          "name": "gpt-6.3-astra",
           "limit": {{ .opencode.openai.limit | toJson }}
         }
       }

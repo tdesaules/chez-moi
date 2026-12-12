@@ -245,10 +245,9 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
   OpenCode discovers this directory automatically. Use `chezmoi apply -R` to
   fetch changes immediately. The old `~/.local/share/skills` clone is unmanaged.
 - Provider config: `dot_config/opencode/private_opencode.json.tmpl`. Native V2
-  policies allow only `openai` and `opencode`; credentials are managed externally.
-- Explicit model overrides cover GPT-6.2 Astra, GPT-6.2 Sol and
-  Muse Spark 1.3 Contributor Free. V2 ignores the old `whitelist` fields: these
-  overrides are not an allowlist. Hide individual unwanted models with the
+  policies allow only `openai`; credentials are managed externally.
+- GPT-6.3 Astra has explicit model limits. V2 ignores the old `whitelist`
+  fields: model overrides are not an allowlist. Hide individual unwanted models with the
   documented `disabled` field; do not invent a model policy or wildcard field.
 - Terminal defaults are merged by `dot_config/opencode/modify_private_cli.json`,
   preserving other UI preferences. `.chezmoiremove` retires the old `tui.json`.
