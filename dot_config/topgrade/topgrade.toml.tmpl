@@ -1,7 +1,8 @@
 [misc]
 assume_yes = true
 cleanup = true
-disable = ["self_update","firmware","chezmoi","mise","pip3","node","pipx","zed","rustup","github_cli_extensions","uv","yazi","powershell"]
+# Chezmoi installs pinned DMS archives, not Git checkouts.
+disable = ["self_update","firmware","chezmoi","dms_plugins","mise","pip3","node","pipx","zed","rustup","github_cli_extensions","uv","yazi","powershell"]
 
 [commands]
 "Chezmoi" = "/usr/bin/chezmoi update --force --refresh-externals"

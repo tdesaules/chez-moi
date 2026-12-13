@@ -5,13 +5,13 @@
     stripComponents = 1
     include = ["*/*.kdl"]
 
-[".config/DankMaterialShell/plugins/gopass-dms"]
+["{{ .dms.plugins_dir }}/gopass-dms"]
     type = "archive"
     url = 'https://github.com/tdesaules/gopass-dms/archive/{{ .plugins.gopass }}.tar.gz'
     exact = true
     stripComponents = 1
 
-[".config/DankMaterialShell/plugins/pinentry-dms"]
+["{{ .dms.plugins_dir }}/pinentry-dms"]
     type = "archive"
     url = 'https://github.com/tdesaules/pinentry-dms/releases/download/{{ .plugins.pinentry }}/pinentry-dms-plugin-{{ .plugins.pinentry | trimPrefix "v" }}.tar.gz'
     exact = true
