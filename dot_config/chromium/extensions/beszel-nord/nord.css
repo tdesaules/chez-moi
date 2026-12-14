@@ -31,6 +31,8 @@ html:root {
 }
 
 body > #app {
-  border-top: 2px solid var(--border);
-  padding-top: 12px;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  border: 2px solid var(--border);
+  padding: 12px;
 }
