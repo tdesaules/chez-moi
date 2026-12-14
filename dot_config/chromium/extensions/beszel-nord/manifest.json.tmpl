@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Beszel Nord",
+  "version": "1.0.0",
+  "description": "Palette Nord pour le tableau de bord Beszel local.",
+  "content_scripts": [{
+    "matches": ["http://localhost/*"],
+    "include_globs": ["http://localhost:{{ .beszel.port }}/*"],
+    "exclude_globs": ["http://localhost:{{ .beszel.port }}/_/*"],
+    "css": ["nord.css"],
+    "run_at": "document_start"
+  }]
+}

@@ -1,0 +1,31 @@
+/* Beszel dashboard tokens, independent of the OS and browser theme. */
+html:root {
+  color-scheme: dark;
+  --background: #2e3440;
+  --foreground: #eceff4;
+  --card: #353c4a;
+  --card-foreground: #eceff4;
+  --popover: #3b4252;
+  --popover-foreground: #eceff4;
+  --primary: #88c0d0;
+  --primary-foreground: #2e3440;
+  --secondary: #434c5e;
+  --secondary-foreground: #e5e9f0;
+  --muted: #3b4252;
+  --muted-foreground: #c1cad9;
+  --accent: #46576a;
+  --accent-foreground: #eceff4;
+  --destructive: #bf616a;
+  --destructive-foreground: #fff;
+  --border: #4c566a;
+  --input: #64748b;
+  --ring: #88c0d0;
+  --table-header: #3b4252;
+  --chart-1: #88c0d0;
+  --chart-2: #a3be8c;
+  --chart-3: #ebcb8b;
+  --chart-4: #b48ead;
+  --chart-5: #d08770;
+  --chart-saturation: 44%;
+  --chart-lightness: 70%;
+}

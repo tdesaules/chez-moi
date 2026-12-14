@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.0
 Name=Beszel (Web)
-Exec=chromium-browser --profile-directory=beszel --app=http://localhost:{{ .beszel.port }}
+Exec=chromium-browser "--user-data-dir={{ .chezmoi.homeDir }}/.local/share/beszel/chromium" --profile-directory=beszel "--load-extension={{ .chezmoi.homeDir }}/.config/chromium/extensions/beszel-nord" --app=http://localhost:{{ .beszel.port }}
 StartupWMClass=chrome-localhost__-beszel
 Icon={{ .chezmoi.homeDir }}/.local/share/icons/beszel.svg
 Type=Application
