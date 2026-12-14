@@ -29,3 +29,8 @@ html:root {
   --chart-saturation: 44%;
   --chart-lightness: 70%;
 }
+
+body > #app {
+  border-top: 2px solid var(--border);
+  padding-top: 12px;
+}
