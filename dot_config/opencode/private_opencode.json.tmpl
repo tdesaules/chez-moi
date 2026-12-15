@@ -13,6 +13,7 @@
 {{- end }}
         "gpt-6.3-astra": {
           "name": "gpt-6.3-astra",
+          "settings": { "textVerbosity": {{ .opencode.openai.text_verbosity | toJson }} },
           "limit": {{ .opencode.openai.limit | toJson }}
         }
       }

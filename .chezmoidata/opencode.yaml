@@ -1,5 +1,6 @@
 opencode:
   openai:
+    text_verbosity: low
     # Catalog snapshot: explicitly hide models other than Astra 6.3.
     disabled_models:
       - gpt-6.3-astra-fast
