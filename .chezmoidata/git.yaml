@@ -47,6 +47,16 @@ git:
       credential_url: https://github.com/niri-tonic
       username: tdesaules
       secret: perso/token/github.com/niri-tonic/070eb73e-02a4-4df2-a77b-a724e0e2f21f
+    gitlab-devolab-cloud:
+      name: thibault
+      email: thibault.desaules@devoteam.com
+      urls:
+        - "https://gitlab.devolab.cloud/**"
+        - "git@gitlab.devolab.cloud:*/**"
+        - "ssh://git@gitlab.devolab.cloud/**"
+      credential_url: https://gitlab.devolab.cloud
+      username: thibault.desaules@devoteam.com
+      secret: devoteam/token/gitlab.devolab.cloud/68eb5400-07f1-4e5c-a8a9-eae36530a70e
     gitlab-thalesdigital-io:
       name: thibault
       email: thibault.desaules@external.thalesgroup.com
