@@ -47,8 +47,17 @@ avec Pi et Herdsman. Herdr App, `herdr-core`, `hc` et l’application mobile
 ne sont pas des dépendances du runtime. Conserver Pi standalone sur l’hôte
 pour les interventions locales.
 
+La référence retenue est **Gondolin avec une image invitée personnalisée**.
+Dans `tdesaules/pi-container`, versionner séparément le runtime Podman et
+l’image de développement Gondolin. L’image officielle `alpine-base:latest`
+reste une référence de test, pas une dépendance de production.
+
 - [x] Tester la création d’une micro-VM Gondolin avec libkrun sous Podman
   rootless et SELinux enforcing sur le poste x86_64 (issue #42).
+- [ ] Construire l’image invitée avec un rootfs et une version de `libkrunfw`
+  épinglés et suivis par Renovate. Vérifier le noyau réellement démarré avec
+  `uname -r`, les outils, les montages et le filtrage réseau avant publication
+  de l’artefact via ORAS dans GHCR et sur GitHub Releases.
 - [ ] Construire le runtime minimal Pi, Herdr TUI, Herdsman et Gondolin.
   Garder les outils de développement dans l’invité ; identifier les opérations
   Git dont le coordinateur a besoin dans le conteneur.
