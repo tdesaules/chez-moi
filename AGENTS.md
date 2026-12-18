@@ -168,7 +168,7 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
 
 ## Renovate
 
-- Nine Distrobox apps and two DMS plugins are pinned in `.chezmoidata/apps.yaml`
+- Ten Distrobox apps and two DMS plugins are pinned in `.chezmoidata/apps.yaml`
   and `plugins.yaml`. Preserve the `# renovate: depName=...` annotations.
 - `renovate.json` is repo config; the shared catalog action provides runner settings.
 - Daily maintenance uses `BOT_APP_ID` and `BOT_APP_PRIVATE_KEY`, generating its
@@ -214,6 +214,10 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
   Distrobox exports the upstream desktop entry, icon and CLI wrapper. The
   container launcher prioritizes system binaries over host mise runtimes.
   The shared `~/.config/niri-tonic-files/config.yaml` is never seeded or overwritten.
+- Niri Tonic Viewer shares the Files box, with Poppler and ImageMagick.
+  The upstream repo is plural (`niri-tonic-viewers`), the archive and binary singular.
+  `niri-tonic-viewer-associations` derives private GIO defaults from the desktop
+  entry. Only the Files launcher adds those XDG directories to the search path.
 - `dot_config/distrobox/distrobox.ini.tmpl` assembles containers via
   `distrobox assemble create --file ...` in `run_onchange_after_04-distrobox.sh.tmpl`.
   Add a hash line in that script for every new `.desktop.tmpl`, `distrobox.ini.tmpl`,

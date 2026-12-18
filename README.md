@@ -56,7 +56,7 @@ releases through the GitHub API.
 
 ### Renovate
 
-Global mise tools (`dot_config/mise/private_config.toml.tmpl`), nine Distrobox
+Global mise tools (`dot_config/mise/private_config.toml.tmpl`), ten Distrobox
 apps (`.chezmoidata/apps.yaml`) and two DMS plugins (`.chezmoidata/plugins.yaml`)
 receive update PRs from daily maintenance (04:00 UTC). Renovate's mise manager
 reads the source template directly; OpenCode follows `@opencode/cli` on npm.
@@ -141,6 +141,14 @@ update-desktop-database ~/.local/share/applications
 ```
 
 A full `chezmoi apply` runs the shared assembly script for all declared Distroboxes.
+
+## Niri Tonic Files and Viewer
+
+Files and Viewer share `niri-tonic-files-distrobox` on AMD64.
+Files opens PDFs, Markdown and supported images (including camera RAW) in
+Viewer by default. The Files launcher loads these defaults from Viewer's
+desktop entry through GIO. Explicit associations in `~/.config/niri-tonic-files/config.yaml`
+take precedence. The host's default applications are independent.
 
 ## Steam
 
