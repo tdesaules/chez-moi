@@ -1,0 +1,16 @@
+#!/usr/bin/python3
+"""Seed Pi's interactive preferences without overwriting later choices."""
+import json
+import sys
+
+settings = json.loads(sys.stdin.read() or "{}")
+if "defaultProvider" not in settings and "defaultModel" not in settings:
+    settings.update(defaultProvider="openai", defaultModel="gpt-6.3-astra")
+settings.setdefault("defaultThinkingLevel", "medium")
+settings.setdefault("theme", "nord")
+compaction = settings.setdefault("compaction", {})
+compaction.setdefault("enabled", True)
+compaction.setdefault("reserveTokens", 16384)
+compaction.setdefault("keepRecentTokens", 20000)
+json.dump(settings, sys.stdout, ensure_ascii=False, indent=2)
+sys.stdout.write("\n")
