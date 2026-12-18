@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+{{ include ".chezmoitemplates/functions.tmpl" }}
+
+old="$HOME/.config/opencode/skills"
+shared="$HOME/.agents/skills"
+[[ -f "$old/skill/SKILL.md" && ! -L "$old" && -f "$shared/skill/SKILL.md" ]] || exit 0
+
+# Preserve local edits and leave unrelated OpenCode-only skills in place.
+mkdir -p "$HOME/.local/state/chezmoi"
+backup=$(mktemp -d "$HOME/.local/state/chezmoi/opencode-skills.XXXXXX")
+for file in "$shared"/*/SKILL.md; do
+    name=$(basename "$(dirname "$file")")
+    [[ -f "$old/$name/SKILL.md" && ! -L "$old/$name" ]] || continue
+    mv -T "$old/$name" "$backup/$name"
+done
+# OpenCode also discovers loose Markdown files, including the old changelog.
+for name in CHANGELOG.md cliff.toml renovate.json ruff.toml tests; do
+    [[ -e "$old/$name" ]] || continue
+    mv -T "$old/$name" "$backup/$name"
+done
+_log success "Previous OpenCode skill catalog archived in $backup"

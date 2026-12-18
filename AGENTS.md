@@ -241,13 +241,15 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
   `/etc/udev/rules.d/` and reloads udev (**needs sudo**). Driven by
   `dot_config/udev/rules.d/90-orcaslicer-3dprinter.rules` + `.chezmoidata/udev.yaml`.
 
-## opencode
+## Pi and OpenCode
 
 - Skills are deployed from the root of `tdesaules/skills` into
-  `~/.config/opencode/skills` by an exact archive external (24h refresh).
+  `~/.agents/skills` by an exact archive external (24h refresh).
   Repository documentation is excluded; skill resources are preserved.
-  OpenCode discovers this directory automatically. Use `chezmoi apply -R` to
+  Pi and OpenCode discover this directory automatically. Use `chezmoi apply -R` to
   fetch changes immediately. The old `~/.local/share/skills` clone is unmanaged.
+- Both clients' global `AGENTS.md` files use `.chezmoitemplates/agent-instructions.md`.
+  Keep client-specific preferences and authentication separate.
 - Provider config: `dot_config/opencode/private_opencode.json.tmpl`. Native V2
   policies allow only `openai`; credentials are managed externally.
 - GPT-6.3 Astra has explicit model limits. V2 ignores the old `whitelist`

@@ -17,11 +17,11 @@
     exact = true
     stripComponents = 1
 
-[".config/opencode/skills"]
+[".agents/skills"]
     type = "archive"
     url = "https://github.com/tdesaules/skills/archive/main.tar.gz"
     exact = true
     stripComponents = 1
     refreshPeriod = "24h"
     # Keep skill directories and their resources, not repository documentation.
-    exclude = ["*/.*", "*/AGENTS.md", "*/README.md", "*/LICENSE", "*/docs"]
+    exclude = ["*/.*", "*/AGENTS.md", "*/README.md", "*/LICENSE", "*/docs", "*/tests", "*/CHANGELOG.md", "*/cliff.toml", "*/renovate.json", "*/ruff.toml"]
