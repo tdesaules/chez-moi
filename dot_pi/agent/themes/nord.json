@@ -13,6 +13,7 @@
     "teal": "#8fbcbb",
     "frost": "#88c0d0",
     "blue": "#81a1c1",
+    "polarBlue": "#5e81ac",
     "red": "#df8d97",
     "orange": "#d08770",
     "yellow": "#ebcb8b",
@@ -20,9 +21,9 @@
     "purple": "#b48ead"
   },
   "colors": {
-    "accent": "frost",
+    "accent": "polarBlue",
     "border": "blue",
-    "borderAccent": "frost",
+    "borderAccent": "polarBlue",
     "borderMuted": "line",
     "success": "green",
     "error": "red",
@@ -71,7 +72,7 @@
     "thinkingOff": "line",
     "thinkingMinimal": "muted",
     "thinkingLow": "blue",
-    "thinkingMedium": "frost",
+    "thinkingMedium": "polarBlue",
     "thinkingHigh": "purple",
     "thinkingXhigh": "orange",
     "thinkingMax": "red",

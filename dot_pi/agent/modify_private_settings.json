@@ -8,6 +8,10 @@ if "defaultProvider" not in settings and "defaultModel" not in settings:
     settings.update(defaultProvider="openai", defaultModel="gpt-6.3-astra")
 settings.setdefault("defaultThinkingLevel", "medium")
 settings.setdefault("theme", "nord")
+packages = settings.setdefault("packages", [])
+if not any((p["source"] if isinstance(p, dict) else p).split("@", 1)[0] == "npm:pi-fast-tui"
+           for p in packages):
+    packages.append("npm:pi-fast-tui@0.9.0")
 compaction = settings.setdefault("compaction", {})
 compaction.setdefault("enabled", True)
 compaction.setdefault("reserveTokens", 16384)
