@@ -48,8 +48,9 @@ ne sont pas des dépendances du runtime. Conserver Pi standalone sur l’hôte
 pour les interventions locales.
 
 La référence retenue est **Gondolin avec une image invitée personnalisée**.
-Dans `tdesaules/pi-container`, versionner séparément le runtime Podman et
-l’image de développement Gondolin. L’image officielle `alpine-base:latest`
+L’organisation `tdesaules-agentic` héberge deux dépôts publics indépendants :
+`pi-container` pour le runtime Podman et `gondolin-image` pour l’image invitée
+distribuée via ORAS. L’image officielle `alpine-base:latest`
 reste une référence de test, pas une dépendance de production.
 
 - [x] Tester la création d’une micro-VM Gondolin avec libkrun sous Podman
@@ -73,3 +74,20 @@ forcer `--vmm krun` et fournir `qemu-img` pour le disque en copie sur écriture.
 Le test CLI a confirmé un noyau invité distinct, un filtrage HTTP par hôte
 et l’absence d’une variable témoin dans l’invité. Répéter ces contrôles
 avec l’extension Pi : elle peut transmettre un environnement différent.
+
+## Avancement global
+
+| Phase | Chantier | Priorité | État |
+|---|---|---|---|
+| 1 | Pi standalone et authentification | P0 | Terminée |
+| 2 | Mutualisation des skills | P0 | Terminée |
+| 3 | Herdr TUI et Herdsman | P0 | Terminée |
+| 4 | Runtime Podman et Gondolin | P0 | En cours |
+| 5 | Équipe pluridisciplinaire | P0 | À faire |
+| 6 | Workflow de développement unifié | P0 | À faire |
+| 7 | Renforcement et qualification de l’isolation | P1 | À faire |
+| 8 | Développement de `pi-acp-sortie` | P1 | À faire |
+| 9 | Migration de Sortie | P1 | À faire |
+| 10 | Distribution des packages et CI/CD | P1 | À faire |
+| 11 | Automatisation du MCO et Renovate | P2 | À faire |
+| 12 | Généralisation et retrait d’OpenCode | P2 | À faire |
