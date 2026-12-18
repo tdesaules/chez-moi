@@ -16,7 +16,7 @@ freecad: "26.3"
 # renovate: depName=LibrePCB/LibrePCB
 librepcb: "2.1.1"
 # renovate: depName=niri-tonic/niri-tonic-files
-niri_tonic_files: "1.0.1"
+niri_tonic_files: "1.1.1"
 niri_tonic_files_fedora: "45"
 # renovate: depName=niri-tonic/niri-tonic-viewers
 niri_tonic_viewer: "1.0.0"
