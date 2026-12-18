@@ -1,0 +1,13 @@
+onboarding = false
+
+[theme]
+name = "nord"
+
+[theme.custom]
+sidebar_bg = "#2e3440"
+active_row_bg = "#434c5e"
+
+[terminal]
+# Start a clean POSIX shell so Herdsman's first readiness probe is not
+# consumed by interactive startup programs such as fastfetch.
+default_shell = "/bin/sh"

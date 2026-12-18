@@ -1,3 +1,17 @@
+{{ if and .is_linux (hasKey .herdr.app.sha256 .chezmoi.arch) -}}
+{{ $arch := index (dict "amd64" "x86_64" "arm64" "aarch64") .chezmoi.arch -}}
+[".local/share/herdr-app"]
+    type = "archive"
+    url = "https://releases.herdr.dev/app/{{ .herdr.app.version }}/herdr-app-linux-{{ $arch }}.tar.gz"
+    checksum.sha256 = "{{ index .herdr.app.sha256 .chezmoi.arch }}"
+    stripComponents = 1
+
+[".local/share/herdr-core-bin"]
+    type = "archive"
+    url = "https://releases.herdr.dev/core/{{ .herdr.core.version }}/herdr-core-linux-{{ $arch }}.tar.gz"
+    checksum.sha256 = "{{ index .herdr.core.sha256 .chezmoi.arch }}"
+{{ end }}
+
 [".config/usage/specs"]
     type = "archive"
     url = "https://github.com/tdesaules/usage-specs/archive/main.tar.gz"

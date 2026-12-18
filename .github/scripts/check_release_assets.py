@@ -34,7 +34,7 @@ def render(name):
     return subprocess.run([
         "chezmoi", "execute-template", "--source", str(ROOT), "--config", "/dev/null",
         "--config-format", "toml", "--override-data",
-        '{"chezmoi":{"arch":"amd64","osRelease":{"id":"fedora","versionID":"44"}}}',
+        '{"is_linux":true,"chezmoi":{"arch":"amd64","osRelease":{"id":"fedora","versionID":"44"}}}',
     ], input=(ROOT / name).read_text(), text=True, capture_output=True,
         check=True, timeout=30).stdout
 
