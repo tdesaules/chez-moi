@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euo pipefail
+{{ include ".chezmoitemplates/functions.tmpl" }}
+
+bin="$HOME/.local/bin"
+data="$HOME/.local/share"
+# Only retire links installed by the former desktop integration. The Herdr
+# TUI has its own server, configuration and session storage.
+if [[ $(readlink "$bin/herdr-core") == ../share/herdr-core-bin/herdr-core ]]; then
+    if [[ -x "$bin/herdr-core" ]] && pgrep -u "$UID" -x herdr-core >/dev/null; then
+        if ! "$bin/herdr-core" server status | jq -e '.live == 0' >/dev/null; then
+            _log error "Close Herdr Core terminals before retiring the desktop runtime"
+            exit 1
+        fi
+        "$bin/herdr-core" server stop
+    fi
+    [[ $(readlink "$bin/hc") != herdr-core ]] || rm "$bin/hc"
+    rm -f "$bin/herdr-core" "$data/herdr-core-bin/"{herdr-core,LICENSE,THIRD-PARTY-NOTICES}
+    rmdir --ignore-fail-on-non-empty "$data/herdr-core-bin" 2>/dev/null || true
+fi
+if [[ $(readlink "$bin/herdr-app") == ../share/herdr-app/herdr-app ]]; then
+    rm -f "$bin/herdr-app" "$data/applications/herdr-app.desktop" \
+        "$data/herdr-app/"{herdr-app,herdr-app.svg,LICENSE,THIRD-PARTY-NOTICES}
+    rmdir --ignore-fail-on-non-empty "$data/herdr-app" 2>/dev/null || true
+fi
