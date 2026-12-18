@@ -22,17 +22,14 @@ dépôt source. Pour actualiser immédiatement depuis le dépôt `chez-moi` :
 chezmoi apply -R --source "$PWD" ~/.agents
 ```
 
-## Phase 3 — Herdr et Pi Herdsman
+## Phase 3 — Herdr TUI et Pi Herdsman
 
-- [x] Installer Herdr App et Core depuis les archives Linux vérifiées par SHA-256.
 - [x] Déployer Herdr TUI via mise, l’intégration Pi et le package `pi-herdsman`.
-- [x] Configurer Nord dans les deux interfaces et ajouter le lanceur Herdr.
+- [x] Configurer le thème Nord dans Herdr TUI.
 - [x] Tester la délégation à `scout` et la reprise de la session du Lead.
 
-Ouvrir **Herdr** depuis le lanceur, puis un terminal dans le projet.
-L’application utilise `herdr-core` (`hc`). Pour les délégations Herdsman,
-lancer `herdr --session chez-moi` dans ce terminal ou dans Ghostty, puis
-`pi` dans le panneau du TUI. Les deux moteurs de sessions sont distincts.
+Depuis Ghostty dans le dépôt, lancer `herdr --session chez-moi`, puis `pi`
+dans le panneau du TUI. Herdr TUI possède son propre serveur de sessions.
 Le TUI utilise `/bin/sh` pour que les diagnostics de démarrage du shell
 n’interceptent pas les commandes d’initialisation des agents.
 
@@ -41,3 +38,11 @@ Dans Pi, `/herdsman` ouvre les réglages. Pour un premier essai, demander :
 Utiliser `Ctrl+B` puis `Q` pour détacher le TUI, et relancer la même commande
 `herdr --session chez-moi` pour retrouver les panneaux. `pi` seul reste
 disponible hors Herdr. Le runtime de cette phase est natif, sans sandbox.
+
+## Phase 4 — Environnement Podman rootless
+
+Herdr TUI est l’unique interface de supervision retenue. Le Quadlet doit
+permettre de lancer ou rejoindre une session Herdr TUI dans le conteneur,
+avec Pi et Herdsman. Herdr App, `herdr-core`, `hc` et l’application mobile
+ne sont pas des dépendances du runtime. Conserver Pi standalone sur l’hôte
+pour les interventions locales.
