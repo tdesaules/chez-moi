@@ -1,11 +1,11 @@
 #!/bin/sh
 set -eu
 cd "$1"
-desktop=io.github.tdesaules.NiriTonicViewer.desktop
+desktop=io.github.tdesaules.NiriTonicViewers.desktop
 mkdir -p etc/xdg share/mime/packages
 
-# Fedora's MIME database lacks these three suffixes accepted by Viewer.
-cat > share/mime/packages/niri-tonic-viewer.xml <<'EOF'
+# Fedora's MIME database lacks these three suffixes accepted by Viewers.
+cat > share/mime/packages/niri-tonic-viewers.xml <<'EOF'
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="image/png"><glob pattern="*.pgg"/></mime-type>
   <mime-type type="image/bmp"><glob pattern="*.bpm"/></mime-type>
@@ -15,7 +15,7 @@ EOF
 XDG_DATA_DIRS="$PWD/share:/usr/share" update-mime-database share/mime
 update-desktop-database share/applications
 
-# Follow the MIME list shipped by each Viewer release.
+# Follow the MIME list shipped by each Viewers release.
 awk -v app="$desktop" '
     BEGIN { print "[Default Applications]" }
     /^MimeType=/ {

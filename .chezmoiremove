@@ -1,3 +1,7 @@
+.config/distrobox/niri-tonic-viewer-associations
+.local/bin/niri-tonic-viewer
+.local/share/applications/niri-tonic-files-distrobox-io.github.tdesaules.NiriTonicViewer.desktop
+.local/share/icons/io.github.tdesaules.NiriTonicViewer.svg
 .config/containers/systemd/pi@.container
 .config/containers/systemd/pi@chez-moi.container.d/github.conf
 .config/containers/systemd/pi.network

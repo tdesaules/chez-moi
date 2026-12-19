@@ -23,25 +23,24 @@ hostname="niri-tonic-files-distrobox"
 additional_packages="gtk4 mesa-dri-drivers mesa-vulkan-drivers nodejs npm libsecret xdg-utils desktop-file-utils shared-mime-info poppler-utils ImageMagick"
 {{ includeTemplate "distrobox/common-hooks.tmpl" -}}
 # Install inside the container; the shared home retains configuration and accounts.
-{{- range $app, $version := dict "files" .niri_tonic_files "viewer" .niri_tonic_viewer }}
+{{- range $app, $version := dict "files" .niri_tonic_files "viewers" .niri_tonic_viewers }}
 {{- $name := printf "niri-tonic-%s" $app }}
-{{- $repo := ternary "niri-tonic-viewers" $name (eq $app "viewer") }}
 {{- $archive := printf "%s-%s-linux-amd64.tar.gz" $name $version }}
 init_hooks="mkdir -p /tmp/{{ $name }}-install /opt/{{ $name }}"
-init_hooks="curl --fail --location --retry 3 https://github.com/niri-tonic/{{ $repo }}/releases/download/{{ $version }}/{{ $archive }} -o /tmp/{{ $name }}-install/{{ $archive }}"
-init_hooks="curl --fail --location --retry 3 https://github.com/niri-tonic/{{ $repo }}/releases/download/{{ $version }}/SHA256SUMS -o /tmp/{{ $name }}-install/SHA256SUMS"
+init_hooks="curl --fail --location --retry 3 https://github.com/niri-tonic/{{ $name }}/releases/download/{{ $version }}/{{ $archive }} -o /tmp/{{ $name }}-install/{{ $archive }}"
+init_hooks="curl --fail --location --retry 3 https://github.com/niri-tonic/{{ $name }}/releases/download/{{ $version }}/SHA256SUMS -o /tmp/{{ $name }}-install/SHA256SUMS"
 init_hooks="(cd /tmp/{{ $name }}-install && grep -F {{ $archive }} SHA256SUMS | sha256sum --check --strict && tar -xzf {{ $archive }} -C /opt/{{ $name }})"
 # Standard icon directories are read-only host mounts; export the bundled icon by path.
 init_hooks="desktop-file-edit --set-icon=/opt/{{ $name }}/share/icons/hicolor/scalable/apps/io.github.tdesaules.NiriTonic{{ $app | title }}.svg /opt/{{ $name }}/share/applications/io.github.tdesaules.NiriTonic{{ $app | title }}.desktop"
 {{- end }}
 init_hooks="/usr/bin/npm ci --omit=dev --ignore-scripts --cache /tmp/niri-tonic-files-npm-cache --prefix /opt/niri-tonic-files/share/niri-tonic-files/plugins/filen"
-init_hooks="ln -sf /opt/niri-tonic-viewer/bin/niri-tonic-viewer /usr/local/bin/niri-tonic-viewer"
-init_hooks="sh {{ .chezmoi.homeDir }}/.config/distrobox/niri-tonic-viewer-associations /opt/niri-tonic-viewer"
+init_hooks="ln -sf /opt/niri-tonic-viewers/bin/niri-tonic-viewers /usr/local/bin/niri-tonic-viewers"
+init_hooks="sh {{ .chezmoi.homeDir }}/.config/distrobox/niri-tonic-viewers-associations /opt/niri-tonic-viewers"
 init_hooks="install -m755 {{ .chezmoi.homeDir }}/.config/distrobox/niri-tonic-files-launch /usr/local/bin/niri-tonic-files"
-init_hooks="/usr/local/bin/niri-tonic-files --version && /usr/local/bin/niri-tonic-viewer --version && rm -rf /tmp/niri-tonic-files-install /tmp/niri-tonic-files-npm-cache /tmp/niri-tonic-viewer-install"
-exported_bins="/usr/local/bin/niri-tonic-files /usr/local/bin/niri-tonic-viewer"
+init_hooks="/usr/local/bin/niri-tonic-files --version && /usr/local/bin/niri-tonic-viewers --version && rm -rf /tmp/niri-tonic-files-install /tmp/niri-tonic-files-npm-cache /tmp/niri-tonic-viewers-install"
+exported_bins="/usr/local/bin/niri-tonic-files /usr/local/bin/niri-tonic-viewers"
 exported_bins_path="{{ .chezmoi.homeDir }}/.local/bin"
-exported_apps="/opt/niri-tonic-files/share/applications/io.github.tdesaules.NiriTonicFiles.desktop /opt/niri-tonic-viewer/share/applications/io.github.tdesaules.NiriTonicViewer.desktop"
+exported_apps="/opt/niri-tonic-files/share/applications/io.github.tdesaules.NiriTonicFiles.desktop /opt/niri-tonic-viewers/share/applications/io.github.tdesaules.NiriTonicViewers.desktop"
 
 [zen-distrobox]
 image=quay.io/fedora/fedora:{{ .chezmoi.osRelease.versionID }}

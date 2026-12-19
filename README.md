@@ -142,13 +142,17 @@ update-desktop-database ~/.local/share/applications
 
 A full `chezmoi apply` runs the shared assembly script for all declared Distroboxes.
 
-## Niri Tonic Files and Viewer
+## Niri Tonic Files and Viewers
 
-Files and Viewer share `niri-tonic-files-distrobox` on AMD64.
+Files and Viewers share `niri-tonic-files-distrobox` on AMD64.
 Files opens PDFs, Markdown and supported images (including camera RAW) in
-Viewer by default. The Files launcher loads these defaults from Viewer's
+Viewers by default. The Files launcher loads these defaults from the Viewers
 desktop entry through GIO. Explicit associations in `~/.config/niri-tonic-files/config.yaml`
 take precedence. The host's default applications are independent.
+
+Since 2.0.0, use `niri-tonic-viewers` and `~/.config/niri-tonic-viewers/`.
+If you customized the 1.x viewer, move your settings from `~/.config/niri-tonic-viewer/`
+and update any explicit `niri-tonic-viewer` commands in Files.
 
 ## Steam
 

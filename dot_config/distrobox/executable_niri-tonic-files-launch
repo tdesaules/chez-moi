@@ -2,6 +2,6 @@
 # Prefer container runtimes over the host's mise installations.
 export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
 # GIO defaults scoped to Files. Explicit user associations still take precedence.
-export XDG_DATA_DIRS="/opt/niri-tonic-viewer/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
-export XDG_CONFIG_DIRS="/opt/niri-tonic-viewer/etc/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
+export XDG_DATA_DIRS="/opt/niri-tonic-viewers/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export XDG_CONFIG_DIRS="/opt/niri-tonic-viewers/etc/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
 exec /opt/niri-tonic-files/bin/niri-tonic-files "$@"
