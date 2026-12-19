@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh Pi's read-only GitHub credential
+After=pi@chez-moi.service
+Requisite=pi@chez-moi.service
+ConditionPathExists={{ .gopass.age.device }}
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/pi-github-token refresh
+TimeoutStartSec=60

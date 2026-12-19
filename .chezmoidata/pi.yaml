@@ -1,0 +1,7 @@
+pi:
+  image: localhost/pi-container:phase4
+  data: .local/share/pi-container
+  github_project: tdesaules/chez-moi
+  memory: 6G
+  cpu_quota: 400%
+  pids: 512

@@ -62,17 +62,17 @@ reste une référence de test, pas une dépendance de production.
 - [x] Vérifier les sept outils standard et les commandes shell de Pi dans
   une VM par conteneur de mission. `tests/mission.sh` teste une délégation
   Herdsman avec un modèle simulé, puis la perte du socket sans repli local.
-- [ ] Déployer le Quadlet avec des volumes dédiés, les skills en lecture seule
+- [x] Déployer le Quadlet avec des volumes dédiés, les skills en lecture seule
   et une authentification indépendante. Ne partager ni HOME, ni coffre gopass,
   ni socket Podman avec le conteneur.
-- [ ] Qualifier la distribution des artefacts et le suivi Renovate dans la CI.
+- [x] Tester ChatGPT après recréation, la délégation à `scout` et le jeton
+  GitHub en lecture seule renouvelé sans redémarrage (issue #43).
 
 Le prototype Fedora 45 utilise `--userns=keep-id`, `--device=/dev/kvm`,
 `--cap-drop=ALL` et `--security-opt=no-new-privileges`. Avec Gondolin 0.14.0,
 forcer `--vmm krun` et fournir `qemu-img` pour le disque en copie sur écriture.
-Le test CLI a confirmé un noyau invité distinct, un filtrage HTTP par hôte
-et l’absence d’une variable témoin dans l’invité. Répéter ces contrôles
-avec l’extension Pi : elle peut transmettre un environnement différent.
+Le [guide du runtime](PI-CONTAINER.md) décrit le lancement et les limites.
+La qualification des artefacts publiés et du suivi Renovate relève de la phase 10.
 
 ## Avancement global
 
@@ -81,7 +81,7 @@ avec l’extension Pi : elle peut transmettre un environnement différent.
 | 1 | Pi standalone et authentification | P0 | Terminée |
 | 2 | Mutualisation des skills | P0 | Terminée |
 | 3 | Herdr TUI et Herdsman | P0 | Terminée |
-| 4 | Runtime Podman et Gondolin | P0 | En cours |
+| 4 | Runtime Podman et Gondolin | P0 | Terminée localement |
 | 5 | Équipe pluridisciplinaire | P0 | À faire |
 | 6 | Workflow de développement unifié | P0 | À faire |
 | 7 | Renforcement et qualification de l’isolation | P1 | À faire |

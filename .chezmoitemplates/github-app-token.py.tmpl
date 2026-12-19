@@ -1,0 +1,25 @@
+def installation_token(project, access, *, key_timeout=None):
+    def encode(data):
+        return base64.urlsafe_b64encode(data).rstrip(b"=")
+    now = int(time.time())
+    jwt = encode(b'{"alg":"RS256","typ":"JWT"}') + b"." + encode(json.dumps({
+        "iss": "{{ .sortie.app_id }}", "iat": now - 60, "exp": now + 480,
+    }).encode())
+    fd = os.memfd_create("sortie-signing-key")
+    try:
+        with os.fdopen(os.dup(fd), "wb") as pem:
+            subprocess.run([Path.home() / ".local/share/mise/shims/gopass", "show",
+                            {{ .sortie.app_key | toJson }}], stdout=pem, check=True, cwd=Path.home(),
+                           timeout=key_timeout)
+        os.lseek(fd, 0, os.SEEK_SET)
+        signature = subprocess.check_output(["/usr/bin/openssl", "dgst", "-sha256", "-sign",
+                                             f"/proc/self/fd/{fd}"], input=jwt, pass_fds=(fd,))
+    finally:
+        os.close(fd)
+    request = Request("https://api.github.com/app/installations/{{ .sortie.installation_id }}/access_tokens",
+                      data=json.dumps({"repositories": [project.split("/")[1]], "permissions":
+                                       {"contents": access, "issues": access, "pull_requests": access}}).encode(),
+                      headers={"Authorization": "Bearer " + (jwt + b"." + encode(signature)).decode(),
+                               "Content-Type": "application/json"})
+    with urlopen(request, timeout=20) as response:
+        return json.load(response)["token"]

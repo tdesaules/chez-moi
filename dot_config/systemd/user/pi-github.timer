@@ -1,0 +1,6 @@
+[Unit]
+Description=Refresh the Pi GitHub token while the chez-moi mission runs
+PartOf=pi@chez-moi.service
+
+[Timer]
+OnCalendar=*-*-* *:00,30:00

@@ -1,0 +1,3 @@
+[Network]
+NetworkName=pi-missions
+Options=isolate=true

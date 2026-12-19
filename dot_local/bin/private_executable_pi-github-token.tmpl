@@ -1,0 +1,36 @@
+#!/usr/bin/python3
+"""Mint a read-only token on the host. Never pass the PEM to Podman."""
+import base64
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from urllib.request import Request, urlopen
+
+{{ includeTemplate "github-app-token.py.tmpl" . }}
+if sys.argv[1:] not in (["seed"], ["refresh"]):
+    sys.exit("usage: pi-github-token seed|refresh")
+
+value = "offline"
+if Path({{ .gopass.age.device | toJson }}).exists():
+    try:
+        value = installation_token({{ .pi.github_project | toJson }}, "read",
+                                   key_timeout=10 if sys.argv[1] == "seed" else 45)
+    except (OSError, subprocess.SubprocessError):
+        if sys.argv[1] == "refresh":
+            raise
+        print("GitHub token unavailable; starting without authenticated GitHub access", file=sys.stderr)
+elif sys.argv[1] == "refresh":
+    sys.exit("Insert the AGE key to refresh GitHub access")
+
+if sys.argv[1] == "seed":
+    subprocess.run(["podman", "secret", "create", "--replace", "pi-github-chez-moi", "-"],
+                   input=value, text=True, check=True, stdout=subprocess.DEVNULL)
+else:
+    # Podman mounts secrets at creation time. Replace the live credential
+    # atomically in the container's tmpfs without restarting Herdr.
+    subprocess.run(["podman", "exec", "-i", "pi-chez-moi", "sh", "-ec",
+                    'umask 077; cd /tmp/pi-mission; f=$(mktemp); cat > "$f"; mv "$f" github-token'],
+                   input=value, text=True, check=True)
