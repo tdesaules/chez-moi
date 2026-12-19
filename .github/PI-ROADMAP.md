@@ -55,18 +55,17 @@ reste une référence de test, pas une dépendance de production.
 
 - [x] Tester la création d’une micro-VM Gondolin avec libkrun sous Podman
   rootless et SELinux enforcing sur le poste x86_64 (issue #42).
-- [ ] Construire l’image invitée avec un rootfs et une version de `libkrunfw`
-  épinglés et suivis par Renovate. Vérifier le noyau réellement démarré avec
-  `uname -r`, les outils, les montages et le filtrage réseau avant publication
-  de l’artefact via ORAS dans GHCR et sur GitHub Releases.
-- [ ] Construire le runtime minimal Pi, Herdr TUI, Herdsman et Gondolin.
-  Garder les outils de développement dans l’invité ; identifier les opérations
-  Git dont le coordinateur a besoin dans le conteneur.
+- [x] Construire et tester localement l’invité Alpine avec `libkrunfw` 6.1.0,
+  Linux 7.3.8, les compilateurs Rust et Go, Git et le filtrage HTTPS.
+- [x] Construire le runtime Pi, Herdr TUI, Herdsman et Gondolin. Le coordinateur
+  garde Git pour les worktrees sous `/workspace`.
+- [x] Vérifier les sept outils standard et les commandes shell de Pi dans
+  une VM par conteneur de mission. `tests/mission.sh` teste une délégation
+  Herdsman avec un modèle simulé, puis la perte du socket sans repli local.
 - [ ] Déployer le Quadlet avec des volumes dédiés, les skills en lecture seule
   et une authentification indépendante. Ne partager ni HOME, ni coffre gopass,
   ni socket Podman avec le conteneur.
-- [ ] Vérifier le routage des outils Pi et des sous-agents dans une micro-VM
-  par mission, sans repli sur le shell du conteneur en cas d’échec.
+- [ ] Qualifier la distribution des artefacts et le suivi Renovate dans la CI.
 
 Le prototype Fedora 45 utilise `--userns=keep-id`, `--device=/dev/kvm`,
 `--cap-drop=ALL` et `--security-opt=no-new-privileges`. Avec Gondolin 0.14.0,
