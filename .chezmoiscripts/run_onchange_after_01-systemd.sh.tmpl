@@ -25,9 +25,8 @@ set -euo pipefail
 # {{ include "dot_config/systemd/user/gopass-age-usb-handler.path.tmpl" | sha256sum }}
 # {{ include "dot_config/systemd/user/gopass-age-usb-handler.service.tmpl" | sha256sum }}
 # {{ include "dot_config/containers/systemd/ai.network" | sha256sum }}
-# {{ include "dot_config/containers/systemd/pi.network" | sha256sum }}
-# {{ include "dot_config/containers/systemd/pi@chez-moi.container.d/github.conf.tmpl" | sha256sum }}
-# {{ include ".chezmoidata/pi.yaml" | sha256sum }}
+# {{ include "dot_config/containers/systemd/agentic.network" | sha256sum }}
+# {{ include ".chezmoidata/agentic.yaml" | sha256sum }}
 # {{ include ".chezmoidata/gopass.yaml" | sha256sum }}
 # {{ include "dot_local/bin/executable_gopass-age-usb-handler.tmpl" | sha256sum }}
 # {{ include "dot_local/bin/executable_gopass-age-selfheal.tmpl" | sha256sum }}
@@ -118,6 +117,16 @@ for container in "${containers[@]}"; do
         continue
     fi
     service="${container%.container}.service"
+    # Quadlet generates the graphical-session.target dependency. Never start
+    # a desktop-only service from default.target or interrupt active sessions.
+    if grep -qx 'WantedBy=graphical-session.target' "$USER_CONTAINERS_DIR/$container"; then
+        if systemctl --user is-active --quiet graphical-session.target &&
+            ! systemctl --user start "$service"; then
+            _log error "failed to start $service"
+            failures=$((failures + 1))
+        fi
+        continue
+    fi
     # The following Beszel setup script provisions this file on first apply.
     if [ "$service" = "beszel-agent.service" ] &&
         [ ! -f "{{ .chezmoi.homeDir }}/.config/beszel/agent.env" ]; then

@@ -49,7 +49,7 @@ pour les interventions locales.
 
 La référence retenue est **Gondolin avec une image invitée personnalisée**.
 L’organisation `tdesaules-agentic` héberge deux dépôts publics indépendants :
-`pi-container` pour le runtime Podman et `gondolin-image` pour l’image invitée
+`agentic-runtime` pour le runtime Podman et `gondolin-image` pour l’image invitée
 distribuée via ORAS. L’image officielle `alpine-base:latest`
 reste une référence de test, pas une dépendance de production.
 
@@ -60,13 +60,15 @@ reste une référence de test, pas une dépendance de production.
 - [x] Construire le runtime Pi, Herdr TUI, Herdsman et Gondolin. Le coordinateur
   garde Git pour les worktrees sous `/workspace`.
 - [x] Vérifier les sept outils standard et les commandes shell de Pi dans
-  une VM par conteneur de mission. `tests/mission.sh` teste une délégation
+  une VM par dossier de mission. `tests/mission.sh` teste une délégation
   Herdsman avec un modèle simulé, puis la perte du socket sans repli local.
 - [x] Déployer le Quadlet avec des volumes dédiés, les skills en lecture seule
   et une authentification indépendante. Ne partager ni HOME, ni coffre gopass,
   ni socket Podman avec le conteneur.
 - [x] Tester ChatGPT après recréation, la délégation à `scout` et le jeton
   GitHub en lecture seule renouvelé sans redémarrage (issue #43).
+- [x] Démarrer `agentic.service` à l’ouverture de session graphique et
+  partager Herdr entre les missions, avec des invités à la demande (issue #44).
 
 Le prototype Fedora 45 utilise `--userns=keep-id`, `--device=/dev/kvm`,
 `--cap-drop=ALL` et `--security-opt=no-new-privileges`. Avec Gondolin 0.14.0,

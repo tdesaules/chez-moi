@@ -1,0 +1,41 @@
+[Unit]
+Description=Agentic — Herdr, Pi and on-demand Gondolin guests
+PartOf=graphical-session.target
+Wants=agentic-github.timer
+ConditionPathExists=/dev/kvm
+ConditionPathExists=%h/{{ .agentic.data }}/guest/manifest.json
+
+[Container]
+Image={{ .agentic.image }}
+Pull=never
+ContainerName=agentic
+Environment=PI_GITHUB_PROJECT={{ .agentic.github_project }}
+Secret=pi-github-chez-moi,target=pi-github,uid=1000,gid=1000,mode=0400
+User=1000:1000
+UserNS=keep-id:uid=1000,gid=1000
+Network=agentic.network
+AddDevice=/dev/kvm
+DropCapability=all
+NoNewPrivileges=true
+ReadOnly=true
+PidsLimit={{ .agentic.pids }}
+Volume=agentic-home:/home/pi
+Volume=agentic-workspaces:/workspace
+Volume=%h/{{ .agentic.data }}/guest:/opt/guest:ro,z
+Volume=%h/{{ .agentic.data }}/skills:/home/pi/.agents/skills:ro,z
+Volume=%h/{{ .agentic.data }}/preferences:/opt/preferences:ro,z
+
+[Service]
+ExecStartPre=%h/.local/bin/agentic-prepare
+ExecStartPre=%h/.local/bin/agentic-github-token seed
+ExecStopPost=-/usr/bin/podman secret rm pi-github-chez-moi
+Restart=on-failure
+RestartSec=10
+ExecStartPost=/usr/bin/podman exec agentic timeout 60 sh -c 'until test -S /home/pi/.config/herdr/herdr.sock && test -S /tmp/pi-mission/exec.sock; do sleep 0.2; done'
+MemoryMax={{ .agentic.memory }}
+CPUQuota={{ .agentic.cpu_quota }}
+TimeoutStartSec=120
+TimeoutStopSec=30
+
+[Install]
+WantedBy=graphical-session.target

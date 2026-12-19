@@ -1,6 +1,6 @@
-pi:
-  image: localhost/pi-container:phase4
-  data: .local/share/pi-container
+agentic:
+  image: localhost/agentic-runtime:phase4
+  data: .local/share/agentic
   github_project: tdesaules/chez-moi
   memory: 6G
   cpu_quota: 400%

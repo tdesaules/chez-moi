@@ -1,0 +1,6 @@
+[Unit]
+Description=Refresh read-only GitHub access for the agentic runtime
+PartOf=agentic.service
+
+[Timer]
+OnCalendar=*-*-* *:00,30:00

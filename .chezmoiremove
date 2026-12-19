@@ -1,3 +1,10 @@
+.config/containers/systemd/pi@.container
+.config/containers/systemd/pi@chez-moi.container.d/github.conf
+.config/containers/systemd/pi.network
+.config/systemd/user/pi-github.service
+.config/systemd/user/pi-github.timer
+.local/bin/pi-prepare
+.local/bin/pi-github-token
 .gitconfig-thales
 .config/opencode/tui.json
 .config/distrobox/zen-work.desktop

@@ -2,67 +2,69 @@
 
 ## Utilisation
 
-Depuis un terminal de l’hôte :
+Le Quadlet `agentic.service` démarre avec `graphical-session.target` et s’arrête
+à la fermeture de la session graphique. Pour rejoindre Herdr depuis l’hôte :
 
 ```sh
-systemctl --user start pi@chez-moi.service
-podman exec -it pi-chez-moi herdr
+podman exec -it agentic herdr
 ```
 
-Le client rejoint le serveur Herdr de la mission. Dans un nouveau panneau,
+Le client rejoint le serveur Herdr commun. Dans un nouveau panneau,
 aller dans `/workspace/chez-moi` puis lancer `pi`. Détacher avec `Ctrl+B`
 puis `q`. La commande `pi` sur l’hôte reste indépendante.
 
 Au premier accès ou après révocation, connecter **le conteneur** :
 
 ```sh
-podman exec -it pi-chez-moi pi auth login openai --no-browser
-podman exec pi-chez-moi pi auth check --provider openai
+podman exec -it agentic pi auth login openai --no-browser
+podman exec agentic pi auth check --provider openai
 ```
 
 Si le navigateur ne peut pas joindre `127.0.0.1:1455`, coller l’URL complète
 de redirection dans le terminal qui attend la connexion, pas dans un ticket.
 
-`systemctl --user stop pi@chez-moi.service` arrête les processus et détruit
-la micro-VM. Les volumes `pi-chez-moi-home` et `pi-chez-moi-workspace`
-conservent respectivement le profil Pi/Herdr et les sources. Les fichiers
-temporaires de la VM sont perdus. Ne pas traiter deux missions indépendantes
-dans la même instance : tous les panneaux y partagent la VM et le workspace.
+Un dossier directement sous `/workspace` correspond à une mission. Par
+exemple, dans un autre panneau, lancer `mkdir -p /workspace/lab`, puis
+`cd /workspace/lab` et `pi`. Le premier outil démarre la VM de cette mission.
+Ses sous-dossiers et worktrees partagent la VM ; les dossiers voisins ont
+chacun leur propre invité. Le coordinateur dans Podman reste commun.
 
-`systemctl --user start pi@lab.service` crée par exemple une seconde instance
-avec ses propres volumes, sans accès GitHub configuré. Elle se rejoint avec
-`podman exec -it pi-lab herdr`. Aucun port entrant ni accès SSH requis.
+Après 30 minutes sans appel d’outil, l’invité est détruit. Les fichiers
+hors du dossier de mission dans la VM sont temporaires. Les volumes
+`agentic-home` et `agentic-workspaces` conservent le profil et les projets.
+`systemctl --user stop agentic` arrête toutes les missions ; pour relancer
+la plateforme dans la même session, utiliser `systemctl --user start agentic`.
 
 ## Déploiement local x86_64
 
-Construire les deux dépôts voisins `tdesaules-agentic/pi-container` et
+Construire les deux dépôts voisins `tdesaules-agentic/agentic-runtime` et
 `tdesaules-agentic/gondolin-image` selon leurs README. Avant de mettre à jour
 l’invité, arrêter les missions qui l’utilisent. Depuis le dépôt de l’invité :
 
 ```sh
-mkdir -p ~/.local/share/pi-container/guest
-cp --reflink=auto .build/guest/* ~/.local/share/pi-container/guest/
+mkdir -p ~/.local/share/agentic/guest
+cp --reflink=auto .build/guest/* ~/.local/share/agentic/guest/
 podman run --rm --network none \
-  -v "$HOME/.local/share/pi-container/guest:/opt/guest:ro,z" \
-  localhost/pi-container:phase4 gondolin build --verify /opt/guest
+  -v "$HOME/.local/share/agentic/guest:/opt/guest:ro,z" \
+  localhost/agentic-runtime:phase4 gondolin build --verify /opt/guest
 ```
 
 Appliquer chezmoi et recharger systemd utilisateur. Le Quadlet utilise l’image
-locale `localhost/pi-container:phase4` sans pull. `pi-prepare` copie les
+locale `localhost/agentic-runtime:phase4` sans pull. `agentic-prepare` copie les
 skills et uniquement les préférences sélectionnées à chaque démarrage pour
 éviter de réétiqueter les fichiers natifs avec SELinux. Le profil OAuth de
 l’hôte, son coffre et le socket Podman ne sont pas montés.
 
 ## Accès GitHub
 
-Seule l’instance `chez-moi` reçoit un jeton de l’App, limité à la lecture
-de `tdesaules/chez-moi`. Le démarrage utilise un secret Podman ; le timer
-`pi-github.timer` renouvelle le jeton aux minutes 00 et 30 via stdin dans
+Seule la VM de `/workspace/chez-moi` bénéficie de la lecture authentifiée
+de `tdesaules/chez-moi` via le proxy. Le démarrage utilise un secret Podman ; le timer
+`agentic-github.timer` renouvelle le jeton aux minutes 00 et 30 via stdin dans
 le tmpfs du conteneur. Insérer la clé AGE et lancer, si nécessaire :
 
 ```sh
-systemctl --user start pi-github.service
-systemctl --user list-timers pi-github.timer
+systemctl --user start agentic-github.service
+systemctl --user list-timers agentic-github.timer
 ```
 
 Sans déverrouillage, le dépôt public reste consultable anonymement. Débrancher

@@ -11,12 +11,12 @@ from urllib.request import Request, urlopen
 
 {{ includeTemplate "github-app-token.py.tmpl" . }}
 if sys.argv[1:] not in (["seed"], ["refresh"]):
-    sys.exit("usage: pi-github-token seed|refresh")
+    sys.exit("usage: agentic-github-token seed|refresh")
 
 value = "offline"
 if Path({{ .gopass.age.device | toJson }}).exists():
     try:
-        value = installation_token({{ .pi.github_project | toJson }}, "read",
+        value = installation_token({{ .agentic.github_project | toJson }}, "read",
                                    key_timeout=10 if sys.argv[1] == "seed" else 45)
     except (OSError, subprocess.SubprocessError):
         if sys.argv[1] == "refresh":
@@ -31,6 +31,6 @@ if sys.argv[1] == "seed":
 else:
     # Podman mounts secrets at creation time. Replace the live credential
     # atomically in the container's tmpfs without restarting Herdr.
-    subprocess.run(["podman", "exec", "-i", "pi-chez-moi", "sh", "-ec",
+    subprocess.run(["podman", "exec", "-i", "agentic", "sh", "-ec",
                     'umask 077; cd /tmp/pi-mission; f=$(mktemp); cat > "$f"; mv "$f" github-token'],
                    input=value, text=True, check=True)

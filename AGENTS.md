@@ -157,8 +157,9 @@ Target machine: Kinoite, nushell + mise + gopass + niri.
 - The inventory covers `.service`, `.socket`, `.path`, and `.timer` sources.
   Extend the template predicate before adding `.mount` units.
 - Quadlet containers: `dot_config/containers/systemd/*.container.tmpl` + `ai.network`.
-  Containers with an `[Install]` section are explicitly enabled (symlinked into
-  `default.target.wants` and restarted). Those without `[Install]` get daemon-reload only.
+  Containers targeting `default.target` are explicitly enabled and restarted.
+  For `graphical-session.target`, Quadlet generates the link and apply starts
+  the service only in an active desktop session. No `[Install]` means reload only.
 - Unit and Quadlet hashes are generated with their inventories. Add explicit
   hashes for shared templates, networks and data dependencies.
 - Quadlet images follow `latest` and are pulled by Topgrade using Podman.

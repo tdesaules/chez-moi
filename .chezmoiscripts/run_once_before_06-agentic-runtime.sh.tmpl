@@ -1,0 +1,33 @@
+{{- if .is_systemd -}}
+#!/bin/bash
+set -euo pipefail
+{{ include ".chezmoitemplates/functions.tmpl" }}
+
+old="$HOME/.local/share/pi-container"
+new="$HOME/{{ .agentic.data }}"
+if [[ ! -d "$old" ]] && ! podman volume exists pi-chez-moi-home; then
+    exit 0
+fi
+
+if systemctl --user is-active --quiet pi@chez-moi.service; then
+    if ! podman exec pi-chez-moi herdr agent list |
+        jq -e 'all(.result.agents[]; .agent_status == "idle" or .agent_status == "done")' >/dev/null; then
+        _log error "Finish active Pi work before migrating to agentic.service"
+        exit 1
+    fi
+    systemctl --user stop pi@chez-moi.service
+fi
+
+for suffix in home workspace; do
+    source="pi-chez-moi-$suffix"
+    target=agentic-home
+    [[ $suffix != workspace ]] || target=agentic-workspaces
+    if podman volume exists "$source"; then
+        podman volume rename "$source" "$target"
+    fi
+done
+if [[ -d "$old" && ! -e "$new" ]]; then
+    mv -T "$old" "$new"
+fi
+_log success "Migrated the Pi profile and workspace to the shared agentic runtime"
+{{- end }}

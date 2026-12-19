@@ -3,7 +3,7 @@ set -euo pipefail
 {{ include ".chezmoitemplates/functions.tmpl" }}
 
 # Stage a private copy for SELinux instead of relabelling native Pi's files.
-data="$HOME/{{ .pi.data }}"
+data="$HOME/{{ .agentic.data }}"
 umask 077
 mkdir -p "$data/skills" "$data/preferences/themes"
 exec 9>"$data/prepare.lock"
